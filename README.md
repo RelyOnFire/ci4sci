@@ -44,6 +44,8 @@ The production build runs six automated checks against the generated files. Run 
 
 If Cloudflare stops at **Cloning**, check that its GitHub app can access this repository and that the build targets `main`. A failure at this stage occurs before Astro starts. After changing production settings, check a fresh build for the current `main` commit and confirm the build command is `npm run build`.
 
+If a push produces no build, check [Installed GitHub Apps](https://github.com/settings/installations) for the repository owner. Under **Cloudflare Workers & Pages → Configure**, verify that repository access includes `RelyOnFire/ci4sci`. After granting access, push to `main` and look for the matching commit in Cloudflare’s build history.
+
 ### Hosting and costs
 
 `output: 'static'` and file-format output produce `method.html`, `action.html`, `firewall.html` and `ledger.html` alongside `index.html`. Workers Static Assets serves these at clean paths without trailing slashes. The root `404.html` handles missing paths with HTTP 404. There is no SSR adapter, Worker entrypoint, database, scheduled job, API request or third-party font request. Build-time endpoints become files in `dist/`.
