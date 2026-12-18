@@ -40,6 +40,10 @@ The production build runs six automated checks against the generated files. Run 
 
 5. **Bind the apex domain.** Open **Workers & Pages → ci4sci → Settings → Domains & Routes → Add → Custom Domain**. Enter `ci4sci.org` and select **Add Custom Domain**. Cloudflare provisions DNS and TLS. After activation, verify [the homepage](https://ci4sci.org), [RSS](https://ci4sci.org/rss.xml), [the sitemap](https://ci4sci.org/sitemap.xml) and the custom 404 over HTTPS.
 
+### Troubleshooting the first build
+
+If Cloudflare stops at **Cloning**, check that its GitHub app can access this repository and that the build targets `main`. A failure at this stage occurs before Astro starts. After changing production settings, check a fresh build for the current `main` commit and confirm the build command is `npm run build`.
+
 ### Hosting and costs
 
 `output: 'static'` and file-format output produce `method.html`, `action.html`, `firewall.html` and `ledger.html` alongside `index.html`. Workers Static Assets serves these at clean paths without trailing slashes. The root `404.html` handles missing paths with HTTP 404. There is no SSR adapter, Worker entrypoint, database, scheduled job, API request or third-party font request. Build-time endpoints become files in `dist/`.
