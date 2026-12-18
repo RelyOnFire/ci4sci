@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import {repository, routes, subtitle} from '../lib/site';
+interface Props { title?: string; description?: string; error?: boolean }
+const {title, description = subtitle, error = false} = Astro.props;
+const heading = title ? title + ' · CI4Sci' : 'CI4Sci — Continuous Integration for Science';
+const path = (Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname).replace(/\.html$/, '');
+const canonical = new URL(path, Astro.site);
+const image = new URL('/sharing.png', Astro.site);
+import serif from '../fonts/source-serif-4-latin-standard-normal.woff2?url';
+import inter from '../fonts/inter-latin-wght-normal.woff2?url';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{heading}</title>
+    <meta name="description" content={description} />
+    {error ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="CI4Sci Audit Ledger" href="/rss.xml" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
+    <meta property="og:site_name" content="CI4Sci" />
+    <meta property="og:title" content={heading} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={description} />
+    {!error && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="CI4Sci — Continuous Integration for Science" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline src="/ui.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="CI4Sci home"><img src="/favicon.svg" width="36" height="36" alt="" />CI4Sci</a>
+        <div class="tools">
+          <a class="repo" href={repository} aria-label="CI4Sci repository on GitHub">
+            <Icon name="github" size={20}/><span>GitHub <Icon name="external" size={13}/></span>
+          </a>
+          <button type="button" class="icon-button" id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+            <Icon name="moon" size={20}/><Icon name="sun" size={20}/>
+          </button>
+          <button type="button" class="icon-button" id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="navigation">
+            <Icon name="menu" size={23}/><Icon name="close" size={23}/>
+          </button>
+        </div>
+        <nav id="navigation" aria-label="Primary">
+          {routes.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap end">
+        <div>
+          <a href="/" class="brand"><img src="/favicon.svg" width="27" height="27" alt=""/>CI4Sci</a>
+          <p>{subtitle}</p>
+        </div>
+        <nav aria-label="Resources">
+          <a href="/method">Method</a><a href="/ledger">Audit Ledger</a><a href="/rss.xml"><Icon name="rss" size={15}/>RSS</a><a href={repository}>GitHub <Icon name="external" size={13}/></a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+---
+import Icon from './Icon.astro';
+const layers = [
+  {
+    title: 'Deterministic pre-screen',
+    brief: 'Check units, reported statistics and tables at $0 in model fees.',
+    icon: 'M6 4h15l6 6v18H6z M21 4v7h6M10 10h5m-5 5h12m-12 5h5m-5 4h4 M18 23l2.5 2.5L25 20'
+  },
+  {
+    title: 'Blinded recomputation',
+    brief: 'Recompute the result independently before revealing the reported value.',
+    icon: 'M12 5H5v22h7M20 5h7v22h-7M10 11l5 5-5 5m7 0h5'
+  },
+  {
+    title: 'Adversarial verification',
+    brief: 'Ask a separate model family to defend the manuscript first.',
+    icon: 'M2 16q14-21 28 0-14 21-28 0ZM21 16a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM16 2v3M16 27v3'
+  },
+  {
+    title: 'Human adjudication',
+    brief: 'A human reviewer signs the decision before a law enters the graph.',
+    icon: 'M16 2 4 7v7c0 8 6 13 12 16 6-3 12-8 12-16V7z M10 15l4.5 4.5L22 12'
+  }
+];
+---
+<section class="section tinted" aria-labelledby="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">System architecture</p>
+        <h2 id="stack">The four-layer epistemic stack</h2>
+      </div>
+      <button id="expand" class="text-link" type="button" aria-controls="layers"><span>Expand all</span><Icon name="plus" size={16}/></button>
+    </div>
+    <ol id="layers" aria-label="Verification stages">
+      {layers.map(({title,brief,icon},i) =>
+        <li>
+          <details>
+            <summary>
+              <span class="top">
+                <svg width="35" height="35" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d={icon}/></svg>
+                <span class="label">Layer 0{i+1}</span>
+              </span>
+              <span class="title">{title}</span>
+              <span class="brief">{brief}</span>
+              <span class="more"><span>Details</span><Icon name="plus" size={15}/></span>
+            </summary>
+            <div class="detail">
+              {i === 0 && <p>Use SI dimensional algebra, <code>statcheck</code> for NHST, regression <code>β/SE</code>, GRIM/DEBIT consistency tests and TEI XML table checks where applicable.</p>}
+              {i === 1 && <p>A frontier model reconstructs the calculation from the stated inputs. Run it with <code>python3 -I</code> in a separate sandbox, then unblind the answer and compare.</p>}
+              {i === 2 && <p>Defence counsel tests alternate readings, rounding, statistical conventions and extraction errors before any candidate reaches a reviewer.</p>}
+              {i === 3 && <p>The typed-law firewall admits <code>clean_audited</code> bricks and blocks <code>quarantined_error</code> bricks. Search eligible chains for cross-paper contradictions.</p>}
+            </div>
+          </details>
+          {i < 3 && <span class="connector" aria-hidden="true"><Icon name="arrow" size={21}/></span>}
+        </li>
+      )}
+    </ol>
+  </div>
+</section>
+<style>
+  #expand { color: var(--accent); display: none; align-self: flex-end; padding: 8px 0 }
+  :global(.js) #expand { display: flex }
+  ol { --gap: 32px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--gap); list-style: none; padding: 0 }
+  li { background: var(--paper); border: 1px solid var(--line); position: relative; border-radius: 8px }
+  li:has(summary:hover), li:has(details[open]) { border-color: var(--accent) }
+  .connector { color: var(--accent); position: absolute; width: calc(var(--gap) + 2px); right: calc(-1 * var(--gap) - 2px); top: 108px; display: grid; place-items: center }
+  summary { display: block; cursor: pointer; list-style: none; padding: 24px 21px 20px }
+  summary::-webkit-details-marker { display:none }
+  .top, .more { display: flex; align-items: center; justify-content: space-between; color: var(--accent) }
+  .label { font-size: .7rem }
+  .title { display: block; margin-block: 22px 10px; font-size: clamp(1.055rem,1.35vw,1.2rem); font-weight: 625; letter-spacing: -.037em; line-height: 1.28 }
+  .brief, .detail { display: block; font-size: .908rem; line-height: 1.58; color: var(--body) }
+  .more { margin-top: 21px; font-size: .82rem; font-weight: 550; gap: 5px; justify-content: flex-start }
+  [open] .more :global(svg), #expand[data-full] :global(svg) { transform: rotate(45deg) }
+  .detail { border-top: 1px solid var(--line); padding: 18px 0 23px; margin-inline: 21px }
+  @media(min-width:1051px) {
+    li, details, summary { display: grid; grid-template-rows: subgrid }
+    li, details { grid-row: span 5; row-gap: 0 }
+    summary { grid-row: span 4; row-gap: 0 }
+    .more { align-self: end }
+  }
+  @media(max-width:1050px) {
+    ol { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px }
+    .connector { display: none }
+    .title { font-size: 1.18rem }
+  }
+  @media(max-width:650px) {
+    ol { grid-template-columns: 1fr; gap: 31px }
+    .connector { display: grid; transform: rotate(90deg); inset: auto calc(50% - 17px) -27px }
+    .section-head { display: block }
+    #expand { margin-top: 8px }
+    .title { margin-top: 16px }
+    .more { margin-top: 14px }
+  }
+</style>

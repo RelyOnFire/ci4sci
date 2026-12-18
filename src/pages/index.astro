@@ -1,0 +1,90 @@
+---
+import Site from '../layouts/Site.astro';
+import Stack from '../components/Stack.astro';
+import Icon from '../components/Icon.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { latex } from '../lib/workflows';
+import plot from '../surface.svg?url';
+---
+<Site>
+  <section class="wrap hero" aria-labelledby="headline">
+    <div class="copy">
+      <p class="eyebrow">Open-source preview</p>
+      <h1 id="headline">Continuous Integration<br/> for <em>Science.</em></h1>
+      <p class="lead">Lean checks that a proof follows from its premises. CI4Sci checks the evidence behind them for unit errors, statistical contradictions, table mismatches and failed replications before publication.</p>
+      <div class="actions">
+        <a class="button primary" href="/method">Explore the method <Icon name="arrow"/></a>
+        <a class="button" href="/action"><Icon name="code" size={19}/>View Action spec</a>
+      </div>
+    </div>
+    <div class="plate">
+      <img src={plot} alt="" width="620" height="456" fetchpriority="high" />
+    </div>
+  </section>
+  <Stack/>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Quick start · Preview</p>
+        <h2>Check a manuscript on every pull request</h2>
+        <p>Save the proposed workflow as <code>.github/workflows/ci4sci.yml</code> in your manuscript repository. Change the path to your LaTeX source.</p>
+        <p>Deterministic mode needs no model keys. The Action is under active development. The tag and inputs shown here are a draft specification.</p>
+        <a class="text-link" href="/action">See both workflow examples <Icon name="arrow"/></a>
+      </div>
+      <CodeBlock source={latex} />
+    </div>
+  </section>
+  <section class="section tinted">
+    <div class="wrap split bridge">
+      <div><p class="eyebrow">Epistemic firewall</p><h2>What goes into a proof?</h2></div>
+      <div>
+        <p>A proof assistant such as Lean can check that a conclusion follows from its premises. It can’t establish that a measurement was transcribed correctly. CI4Sci checks that evidence before a law enters a formal discovery system such as FormalGen.</p>
+        <a class="text-link" href="/firewall">Explore the firewall <Icon name="arrow"/></a>
+      </div>
+    </div>
+  </section>
+</Site>
+<style>
+  .hero { display: grid; grid-template-columns: 54% 46%; align-items: center; padding-block: clamp(58px,5.1vw,83px) clamp(65px,5.55vw,88px) }
+  .copy { z-index: 1 }
+  .hero .eyebrow { margin-bottom: 24px }
+  .hero h1 { font-size: min(5.04vw,4.29rem); letter-spacing: -.046em; line-height: 1.045; font-weight: 525; text-wrap: initial }
+  .hero em { color: var(--accent); font-weight: 500; letter-spacing: -.035em }
+  .lead { max-width: 535px; width: 92%; margin: 24px 0 31px; font-size: clamp(1.04rem,1.32vw,1.16rem); line-height: 1.66; letter-spacing: -.015em; text-wrap: pretty }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap }
+  .plate { margin: -5% -5% -5% -1.5% }
+  .plate img { width: 100%; height: auto }
+  :global([data-theme=dark]) .plate img { filter: invert(1) hue-rotate(180deg) saturate(.95); mix-blend-mode: screen }
+  .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0,1.15fr); gap: 9%; align-items: center }
+  .split p:not(.eyebrow) { margin-top: 20px; line-height: 1.76 }
+  .split .text-link { margin-top: 24px }
+  .bridge { align-items: start }
+  .bridge p:not(.eyebrow) { margin: 0 }
+  @media(max-width:960px) {
+    .hero { grid-template-columns: 56% 44% }
+    .plate { margin-left: -5% }
+    .actions { gap: 10px }
+    .actions a { font-size: .845rem; padding-inline: 14px }
+    .split { gap: 5% }
+  }
+  @media(max-width:770px) {
+    .hero { display: flex; flex-direction: column; padding: 48px 0 34px; align-items: start; gap: 34px }
+    .hero h1 { font-size: clamp(2.4rem,8.85vw,4.5rem) }
+    .lead { width: 100%; max-width: 52ch; margin-block: 19px 24px }
+    .plate { width: min(100%,520px); margin: 0 auto }
+    .split { grid-template-columns: minmax(0,1fr); gap: 29px }
+  }
+  @media(max-width:520px) {
+    .hero h1 { font-size: 13.15vw; line-height: 1.01 }
+    .actions a { padding-inline: 12px; font-size: .8125rem; gap: 7px }
+    .hero .eyebrow { margin-bottom: 20px }
+  }
+  @media(max-width:364px) {
+    .actions a { width: 100% }
+  }
+  @media(max-width:390px) {
+    .actions { gap: 8px }
+    .actions a { font-size: .775rem; padding-inline: 10px }
+    .actions a :global(svg) { width: 15px }
+  }
+</style>

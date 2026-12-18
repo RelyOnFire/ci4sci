@@ -1,0 +1,46 @@
+---
+import Article from '../layouts/Article.astro';
+---
+<Article title="Method & evidence" label="Verification protocol"
+  description="CI4Sci asks whether a result follows from the manuscript’s own data, definitions and assumptions. Only a demonstrable contradiction can pass the Tier A gate."
+  contents={[[ 'gate','Evidence standard' ],['checks','Technical checks'],['review','Due process'],['calibration','Blind calibration']]}
+  next={['/ledger','Visit the audit ledger']}>
+  <section id="gate">
+    <h2>What counts as evidence?</h2>
+    <p>A reviewer must be able to point to a specific passage, reproduce the calculation and explain why the discrepancy survives reasonable interpretations of the text.</p>
+    <h3>Eligible · Tier A only</h3>
+    <ul>
+      <li><strong>Arithmetic.</strong> The stated operation on the printed inputs cannot produce the reported result, even allowing for rounding.</li>
+      <li><strong>Dimensions.</strong> Terms that must have the same physical dimensions differ after accounting for conversions and the author’s unit conventions.</li>
+      <li><strong>Formulae.</strong> A derivation violates a stated identity, definition or boundary condition under its own assumptions.</li>
+      <li><strong>Statistical tests.</strong> The named test, statistic, degrees of freedom and tail convention imply a probability inconsistent with the one reported.</li>
+      <li><strong>Internal contradictions.</strong> Text, tables or figures give mutually incompatible values for the same quantity under the same conditions.</li>
+    </ul>
+    <h3>Excluded · Tier B and Tier 3</h3>
+    <p>Modelling preferences, omitted-variable critiques, theoretical disagreements and alternative explanations stay outside the ledger. A failed replication is a reason to investigate. It qualifies only if the discrepancy can be traced to a provable Tier A error.</p>
+  </section>
+  <section id="checks">
+    <h2>How a check works</h2>
+    <p>The deterministic pass compares SI dimensions and reconciles TEI XML table cells with printed totals. For null hypothesis significance testing (NHST), a <code>statcheck</code> pass recomputes probabilities where the test is identifiable.</p>
+    <p>For a conventional coefficient test against zero, compare the reported statistic with <code>t = β / SE</code>. Allow for rounding in both inputs. A transformed coefficient, another null value or a different test may explain an apparent mismatch.</p>
+    <p>GRIM tests whether a mean is possible given the sample size and scoring increments. DEBIT checks whether descriptive statistics for binary data are compatible. Skip a check when the necessary design information is missing.</p>
+    <h3>Blind the answer, then try to disprove the flag</h3>
+    <p>Withhold the target result and any known correction. A frontier model reconstructs the calculation. Run it in a disposable, resource-limited environment with no secrets or network access. Python’s <a href="https://docs.python.org/3/using/cmdline.html#cmdoption-I"><code>python3 -I</code></a> isolates interpreter settings and import paths. It still needs an operating-system sandbox for untrusted code.</p>
+    <p>Record the prediction before revealing the target. An independent model from a different family then acts as defence counsel, looking first for a legitimate interpretation or a flaw in the extraction. Unresolved uncertainty keeps the candidate private.</p>
+  </section>
+  <section id="review">
+    <h2>Before a public listing</h2>
+    <ol>
+      <li><strong>Check the journal PDF by hand.</strong> Verify the typeset equation, inputs, footnotes, tables, supplements and existing corrections. Reproduce the discrepancy and record <code>hand_checked = 1</code> only after this review. A preprint or parser output alone is insufficient.</li>
+      <li><strong>Sample for blind rechecks.</strong> A second reviewer redoes sampled checks without seeing the initial verdict. Include both flagged and cleared material. Reconcile conflicting readings before proceeding.</li>
+      <li><strong>Notify the authors privately.</strong> Share the exact location, calculation and proposed interpretation. Allow at least 30 days for a response before any public listing.</li>
+      <li><strong>Adjudicate and sign.</strong> Weigh replies and corrections, document the resolution and obtain human sign-off. Silence is never evidence. If a credible explanation remains, withhold the entry.</li>
+    </ol>
+    <p class="note">A lab’s pre-submission report stays separate from the public ledger. No automated check can publish an entry.</p>
+  </section>
+  <section id="calibration">
+    <h2>Blind calibration</h2>
+    <p>A published correction supplies a known reference answer. Freeze the original inputs, hide the erratum and log a prediction before comparing it with the authors’ correction. Familiarity with public literature can still compromise blinding.</p>
+    <p>The <a href="/ledger#meyer-2012">Meyer et al. calibration entry</a> describes the benchmark and its limitations. The entry makes no claim about detection performance.</p>
+  </section>
+</Article>

@@ -1,0 +1,35 @@
+---
+import Article from '../layouts/Article.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import {latex, quantitative} from '../lib/workflows';
+---
+<Article title="Pre-submission GitHub Action" label="Open-source preview · In development"
+  description="Add a manuscript check to a lab repository. Run deterministic checks with no model fees or supply your own keys for independent recomputation and review."
+  contents={[['spec','Preview status'],['latex','LaTeX & physics'],['quant','Social science'],['keys','Keys & permissions']]}
+  next={['/method','Read the evidentiary standard']}>
+  <section id="spec">
+    <h2>Workflow specification</h2>
+    <p><code>RelyOnFire/ci4sci@v0.1</code> is the proposed Action reference. The release tag, modes and input names are under active development. These examples show the intended interface and won’t run until a matching Action is published.</p>
+    <p>Choose one example for <code>.github/workflows/ci4sci.yml</code> and replace the sample paths. Confirm the release and its <code>action.yml</code> before enabling the workflow.</p>
+  </section>
+  <section id="latex">
+    <h2>LaTeX &amp; physics</h2>
+    <p>Check a paper’s main TeX file on pull requests or by manual dispatch. The deterministic pass targets unit consistency, formulae and reported arithmetic. Model API cost is $0. Runner usage depends on the lab’s GitHub plan.</p>
+    <CodeBlock source={latex}/>
+  </section>
+  <section id="quant">
+    <h2>Quantitative social science</h2>
+    <p>Supply the Markdown source, rendered PDF and TEI XML for the same manuscript revision. Remove any unavailable paths. The review compares statistical tests and table entries, then uses two independent model families.</p>
+    <CodeBlock source={quantitative}/>
+    <p class="note">For deterministic-only review, set <code>mode: deterministic</code> and remove both key inputs. No model credentials are required in that mode.</p>
+  </section>
+  <section id="keys">
+    <h2>Keys &amp; permissions</h2>
+    <ul>
+      <li>Use a trusted, protected <code>main</code> branch for manual runs. Set up a GitHub environment named <code>manuscript-review</code> with branch restrictions and reviewer approval before granting access to secrets.</li>
+      <li>Store <code>RECOMPUTATION_KEY</code> and <code>VERIFICATION_KEY</code> as environment secrets for distinct model families. Confirm permission to share unpublished material and check provider retention and charges first.</li>
+      <li>Keep repository access read-only. Never pass model keys to untrusted pull requests or to code generated during a check. Review the Action source and <a href="https://docs.github.com/en/actions/reference/security/secure-use">pin trusted actions</a> to reviewed commit hashes before use.</li>
+    </ul>
+    <p class="note">The website needs no manuscript access or API keys. The proposed Action returns candidates to the lab for review. It has no publication path to the ledger.</p>
+  </section>
+</Article>

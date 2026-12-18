@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+---
+<Site title="Page not found" description="This page could not be found." error>
+  <section class="wrap">
+    <p class="eyebrow">Error 404</p>
+    <h1>Page not found</h1>
+    <p>Check the address or return to the overview to find the method, workflow examples and audit ledger.</p>
+    <a class="button primary" href="/">Return to overview <Icon name="arrow"/></a>
+  </section>
+</Site>
+<style>
+  section { padding-block: 13vh }
+  p:not(.eyebrow) { max-width: 56ch; margin: 22px 0 30px }
+</style>

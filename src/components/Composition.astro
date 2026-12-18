@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+const cases = [
+  ['Compatible', 'Candidate chain', 'Both laws have human clearance. They describe the same specimen and displacement, and their validity intervals overlap. Only the shared interval passes to the next step.'],
+  ['Wrong units', 'Connection blocked', 'A displacement has dimension L. A speed has dimension L/T. No change of units can turn the first quantity into the second.'],
+  ['Disjoint bounds', 'No shared domain', 'Both laws describe displacement, but the upstream output range is outside the downstream input range. The graph discards this connection.'],
+  ['Quarantine', 'Dependent paths blocked', 'The upstream law has a confirmed error. Remove its edges and invalidate dependent certificates. Chains that never use this law remain eligible.'],
+];
+---
+<figure class="demo">
+  <figcaption class="label">Illustrative chain · No experimental data</figcaption>
+  <fieldset>
+    <legend>Choose a condition</legend>
+    {cases.map(([label],i) =>
+      <label><input type="radio" name="state" checked={i === 0} value={i} /><span>{label}</span></label>
+    )}
+  </fieldset>
+  <div class="chain">
+    <div class="law first"><small>Thermal expansion</small><strong>ΔL = α L₀ ΔT</strong><span>Output · displacement</span></div>
+    <div class="joint"><Icon name="arrow" size={23}/><Icon name="close" size={23}/></div>
+    <div class="law second"><small>Engineering strain</small><strong>ε = ΔL / L₀</strong><span>Input · displacement</span></div>
+    <div class="law speed"><small>Kinetic energy</small><strong>E = m v² / 2</strong><span>Input · speed</span></div>
+  </div>
+  <div aria-live="polite">
+    {cases.map(([,heading,body]) => <div class="outcome"><strong>{heading}</strong><p>{body}</p></div>)}
+  </div>
+</figure>
+<style>
+  .demo { border: 1px solid var(--line); padding: clamp(16px,3vw,30px); border-radius: 8px; background: var(--wash) }
+  fieldset { display: flex; padding: 0; margin: 15px 0 0; border: 0; gap: 7px; flex-wrap: wrap; min-width: 0 }
+  legend { color: var(--ink); padding: 0; font-size: .9rem; font-weight: 580; margin-bottom: 8px }
+  label { position: relative; cursor: pointer }
+  input { opacity: 0; width: 100%; height: 100%; position: absolute; inset: 0; cursor: pointer; margin: 0 }
+  label span { border: 1px solid var(--edge); font-size: .8rem; font-weight: 530; padding: 7px 12px; display: block; border-radius: 5px }
+  input:checked + span { background: var(--button); color: white; border-color: var(--button) }
+  input:hover + span { border-color: var(--accent) }
+  input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px }
+  .chain { display: grid; grid-template-columns: minmax(0,1fr) 12% minmax(0,1fr); align-items: center; margin: 24px 0 }
+  .law { padding: 14px; background: var(--paper); text-align: center; border: 1px solid var(--edge); border-radius: 5px; font-size: .81rem }
+  .law small { font-size: .875rem; font-weight: 550; color: var(--ink); display: block }
+  .law strong { display: block; color: var(--accent); font: 500 1.15rem/2.1 var(--mono) }
+  .joint { display: grid; place-items: center; color: var(--accent) }
+  .speed, .outcome, .joint :global(svg:last-child) { display: none }
+  .demo:has([value="0"]:checked) .outcome:nth-child(1),
+  .demo:has([value="1"]:checked) .outcome:nth-child(2),
+  .demo:has([value="1"]:checked) .speed,
+  .demo:has([value="2"]:checked) .outcome:nth-child(3),
+  .demo:has([value="3"]:checked) .outcome:nth-child(4),
+  .demo:not(:has([value="0"]:checked)) .joint :global(svg:last-child) { display: block }
+  .demo:has([value="1"]:checked) .second,
+  .demo:not(:has([value="0"]:checked)) .joint :global(svg:first-child) { display: none }
+  .demo:has([value="3"]:checked) .first { border-style: dashed; border-color: currentColor }
+  .outcome { font-size: .92rem }
+  .outcome strong { display: block; margin-bottom: 5px }
+  @media(max-width:600px) {
+    .chain { grid-template-columns: minmax(0,1fr); gap: 7px }
+    .joint { transform: rotate(90deg) }
+    label span { font-size: .78rem; padding: 6px 9px }
+  }
+</style>

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CI4Sci typed physical law",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "material_system", "input_qty", "input_unit", "input_si_dim",
+    "validity_bounds", "output_qty", "output_unit", "output_si_dim",
+    "equation_expr", "audit_status"
+  ],
+  "properties": {
+    "material_system": { "$ref": "#/$defs/text" },
+    "input_qty": { "$ref": "#/$defs/text" },
+    "input_unit": { "$ref": "#/$defs/text" },
+    "input_si_dim": { "$ref": "#/$defs/dim" },
+    "validity_bounds": {
+      "type": "object",
+      "required": ["input", "output"],
+      "additionalProperties": { "$ref": "#/$defs/interval" },
+      "description": "Closed SI intervals for input, output and named conditions."
+    },
+    "output_qty": { "$ref": "#/$defs/text" },
+    "output_unit": { "$ref": "#/$defs/text" },
+    "output_si_dim": { "$ref": "#/$defs/dim" },
+    "equation_expr": { "$ref": "#/$defs/text" },
+    "audit_status": {
+      "enum": ["pending", "clean_audited", "quarantined_error"]
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "dim": {
+      "type": "array",
+      "description": "Exponents of m, kg, s, A, K, mol, cd, in order.",
+      "items": { "type": "integer" },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    }
+  }
+}
