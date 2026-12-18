@@ -1,0 +1,14 @@
+---
+import { ACTIVE_MARK, type MarkVariant } from '../config/brand';
+import { marks } from '../brand/artwork';
+
+interface Props {
+  variant?: MarkVariant;
+  size?: number;
+}
+
+const { variant = ACTIVE_MARK, size = 32 } = Astro.props;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"
+  width={size} height={size} data-mark={variant} aria-hidden="true"
+  set:html={marks[variant]} />

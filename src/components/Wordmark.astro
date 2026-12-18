@@ -1,0 +1,9 @@
+---
+import { wordmark, wordWidth } from '../brand/artwork';
+
+interface Props { size?: number }
+const { size = 32 } = Astro.props;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${wordWidth} 32`}
+  width={size * wordWidth / 32} height={size} role="img" aria-label="CI4Sci"
+  set:html={wordmark} />

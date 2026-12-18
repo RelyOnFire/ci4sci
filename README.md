@@ -2,7 +2,7 @@
 
 Continuous Integration for Science — Pre-Submission Verification & Epistemic Firewall for Formal Discovery
 
-This is the Astro source for the public website. It builds five pages, a custom 404, RSS, robots.txt, a sitemap and a downloadable JSON Schema. The only literature record is the [published Meyer et al. erratum](https://doi.org/10.1103/PhysRevLett.110.239902), used as a blind calibration reference.
+This is the Astro source for the public website. It builds five public pages, an unlisted brand comparison, a custom 404, RSS, robots.txt, a sitemap and a downloadable JSON Schema. The only literature record is the [published Meyer et al. erratum](https://doi.org/10.1103/PhysRevLett.110.239902), used as a blind calibration reference.
 
 The GitHub Action and Audit Ledger are open-source previews under active development. The example tag, inputs and modes describe a proposed interface. This repository contains no Action implementation, live audit output, private leads, manuscript uploader or model credentials. Creating a Git tag here would not implement the Action.
 
@@ -18,7 +18,7 @@ npm run preview
 
 For editing, run `npm run dev`. For Workers routing and header checks, run `npx wrangler dev --local` after building. To check the upload configuration without publishing, run `npx wrangler deploy --dry-run`.
 
-The production build runs six automated checks against the generated files. Run them again with `npm test`. A failure exits nonzero and blocks deployment in Workers Builds. Astro and Wrangler are the only direct npm dependencies. Both are build tools. Two overrides keep SVGO’s transitive CSS parser packages on patched releases.
+The production build runs automated checks against the generated files. Run them again with `npm test`. A failure exits nonzero and blocks deployment in Workers Builds. Astro and Wrangler are the only direct npm dependencies. Both are build tools. Two overrides keep SVGO’s transitive CSS parser packages on patched releases.
 
 ## Deploy in five steps
 
@@ -48,7 +48,7 @@ If a push produces no build, check [Installed GitHub Apps](https://github.com/se
 
 ### Hosting and costs
 
-`output: 'static'` and file-format output produce `method.html`, `action.html`, `firewall.html` and `ledger.html` alongside `index.html`. Workers Static Assets serves these at clean paths without trailing slashes. The root `404.html` handles missing paths with HTTP 404. There is no SSR adapter, Worker entrypoint, database, scheduled job, API request or third-party font request. Build-time endpoints become files in `dist/`.
+`output: 'static'` and file-format output produce `method.html`, `action.html`, `firewall.html`, `ledger.html` and the unlisted `brand.html` alongside `index.html`. Workers Static Assets serves these at clean paths without trailing slashes. The root `404.html` handles missing paths with HTTP 404. There is no SSR adapter, Worker entrypoint, database, scheduled job, API request or third-party font request. Build-time endpoints become files in `dist/`.
 
 Static-asset requests are free and unlimited. The Workers Free build allowance is 3,000 build minutes per month at the time of writing. Domain registration, any paid plan and separate manuscript CI or model-provider usage are outside static hosting. The site has no ongoing server operations. As with any repository, review dependency advisories and changes in third-party service terms.
 
@@ -61,6 +61,21 @@ Cloudflare references include [Git integration](https://developers.cloudflare.co
 - **Visuals** — Source Serif 4, Inter and IBM Plex Mono are local Latin WOFF2 assets with SIL Open Font License notices in `public/licenses/`. The plot is a synthetic mathematical illustration. Regenerate it with `node scripts/surface.mjs`. The 1200×630 sharing image is a separate, finished static asset.
 - **Theme and interaction** — The small local script stores only the theme preference in the browser. The layer disclosures, physical-law example, content and navigation work without JavaScript. The CSP permits inline styles for Astro’s build-time syntax highlighting and restricts scripts to this origin.
 - **Firewall** — The interactive cases are educational illustrations. The downloadable draft schema and displayed source come from one JSON file. The schema validates structure. It cannot certify a paper, check dimensional equivalence or verify a human signature.
+
+## Brand assets
+
+Change `ACTIVE_MARK` in [src/config/brand.ts](src/config/brand.ts) from `turnstile` to `euclidean` and rebuild to change the header, footer and favicon together. To compare the designs, open `/brand` directly. The page stays out of site navigation and the sitemap and requests `noindex, nofollow`.
+
+**Sample badges only.** “Tier-A passing” illustrates how a result would look. Neither badge reports a live check or certifies a manuscript.
+
+| Variant | Horizontal lockup | Example badge |
+| --- | --- | --- |
+| [A · Turnstile](public/brand/ci4sci-mark-turnstile.svg) | ![CI4Sci with a turnstile](public/brand/ci4sci-lockup-turnstile.svg) | ![Sample only — CI4Sci Tier-A passing](public/brand/ci4sci-badge-turnstile.svg) |
+| [B · Euclidean](public/brand/ci4sci-mark-euclidean.svg) | ![CI4Sci with a compass circle](public/brand/ci4sci-lockup-euclidean.svg) | ![Sample only — CI4Sci Tier-A passing](public/brand/ci4sci-badge-euclidean.svg) |
+
+`BrandMark` and `BrandLockup` accept an optional `variant` and a `size` in pixels. The standalone `Wordmark` accepts `size`. All three default to 32 px high. The outlined lettering combines IBM Plex Mono (600 for CI, 400 for 4) and Source Serif 4 (600 for Sci) on a common baseline. Font licenses are in [public/licenses](public/licenses/).
+
+After editing the artwork in `src/brand/`, run `node scripts/brand.mjs` to refresh the six SVG files in `public/brand/`. The build checks that they match the component artwork. Switching the active mark alone requires no regeneration.
 
 ## Ledger publication boundary
 
@@ -77,22 +92,37 @@ The archive excludes build output, installed dependencies, Git history, local ca
 ```text
 ci4sci/
 ├── public/
+│   ├── brand/
+│   │   ├── ci4sci-badge-euclidean.svg
+│   │   ├── ci4sci-badge-turnstile.svg
+│   │   ├── ci4sci-lockup-euclidean.svg
+│   │   ├── ci4sci-lockup-turnstile.svg
+│   │   ├── ci4sci-mark-euclidean.svg
+│   │   └── ci4sci-mark-turnstile.svg
 │   ├── licenses/
 │   │   ├── ibm-plex-mono-OFL.txt
 │   │   ├── inter-OFL.txt
 │   │   └── source-serif-4-OFL.txt
 │   ├── _headers
-│   ├── favicon.svg
 │   ├── sharing.png
 │   └── ui.js
 ├── scripts/
+│   ├── brand.mjs
 │   └── surface.mjs
 ├── src/
+│   ├── brand/
+│   │   ├── artwork.ts
+│   │   └── glyphs.ts
 │   ├── components/
+│   │   ├── BrandLockup.astro
+│   │   ├── BrandMark.astro
 │   │   ├── CodeBlock.astro
 │   │   ├── Composition.astro
 │   │   ├── Icon.astro
-│   │   └── Stack.astro
+│   │   ├── Stack.astro
+│   │   └── Wordmark.astro
+│   ├── config/
+│   │   └── brand.ts
 │   ├── content/
 │   │   └── ledger/
 │   │       └── meyer-2012.md
@@ -112,6 +142,8 @@ ci4sci/
 │   ├── pages/
 │   │   ├── 404.astro
 │   │   ├── action.astro
+│   │   ├── brand.astro
+│   │   ├── favicon.svg.ts
 │   │   ├── firewall.astro
 │   │   ├── index.astro
 │   │   ├── ledger.astro
@@ -125,6 +157,7 @@ ci4sci/
 │   ├── content.config.ts
 │   └── surface.svg
 ├── tests/
+│   ├── brand.test.mjs
 │   └── static.test.mjs
 ├── .gitignore
 ├── .node-version

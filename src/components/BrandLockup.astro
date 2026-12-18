@@ -1,0 +1,18 @@
+---
+import { ACTIVE_MARK, type MarkVariant } from '../config/brand';
+import { lockupWidth, wordStart } from '../brand/artwork';
+import BrandMark from './BrandMark.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  variant?: MarkVariant;
+  size?: number;
+}
+
+const { variant = ACTIVE_MARK, size = 32 } = Astro.props;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${lockupWidth} 32`}
+  width={size * lockupWidth / 32} height={size} role="img" aria-label="CI4Sci">
+  <BrandMark {variant} />
+  <g transform={`translate(${wordStart} 0)`} aria-hidden="true"><Wordmark /></g>
+</svg>

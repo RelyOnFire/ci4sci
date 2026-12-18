@@ -14,10 +14,10 @@ const snippets = path => [...html(path).matchAll(/<pre\b[^>]*><code\b[^>]*>([\s\
   .map(([,s]) => s.replace(/<[^>]+>/g,'').replaceAll('&quot;','"').replaceAll('&#39;',"'")
     .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'));
 
-test('five clean pages, a noindex 404 and no server entrypoint', () => {
+test('five public routes, an unlisted brand page, a noindex 404 and no server entrypoint', () => {
   assert.deepEqual(paths, ['/','/method','/action','/firewall','/ledger']);
   assert.deepEqual(readdirSync('dist').filter(f => f.endsWith('.html')).sort(),
-    [...paths.map(name), '404.html'].sort());
+    [...paths.map(name), 'brand.html', '404.html'].sort());
   assert.match(html('/404'), /name="robots" content="noindex"/);
   assert.equal(config.output, 'static');
   assert.equal(config.adapter, undefined);
@@ -45,14 +45,14 @@ test('each page has a title, canonical URL, current navigation and social card',
 });
 
 test('all local links, fragments, styles, scripts and font assets resolve', () => {
-  for (const path of [...paths,'/404']) {
+  for (const path of [...paths,'/404','/brand']) {
     const page = html(path);
     const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size, ids.length, 'duplicate id on ' + path);
     for (const [,value] of page.matchAll(/\s(?:src|href)="([^"]+)"/g)) {
       const url = new URL(value, absolute(path));
       if (url.origin !== new URL(config.site).origin) continue;
-      const file = paths.includes(url.pathname) || url.pathname === '/404'
+      const file = [...paths, '/404', '/brand'].includes(url.pathname)
         ? name(url.pathname) : url.pathname.slice(1);
       assert.ok(existsSync('dist/' + file), path + ' links to ' + value);
       if (url.hash) assert.ok(read(file).includes('id="' + url.hash.slice(1) + '"'), value);
