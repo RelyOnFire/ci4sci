@@ -4,6 +4,7 @@ import {getCollection} from 'astro:content';
 // files must stay OUT of this repository, including unmerged branches.
 const approved = new Map<string, {status: 'calibration' | 'verified'; doi: string | null}>([
   ['meyer-2012', {status: 'calibration', doi: '10.1103/PhysRevLett.110.239902'}],
+  ['liu-2013', {status: 'calibration', doi: '10.1021/acsnano.7b02463'}],
 ]);
 
 export async function publishedEntries() {

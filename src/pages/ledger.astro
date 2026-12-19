@@ -6,15 +6,26 @@ import {publishedEntries} from '../lib/ledger';
 const records = await Promise.all((await publishedEntries()).map(async entry => ({
   ...entry, ...(await render(entry)),
 })));
-const description = records.length === 1 && records[0].data.status === 'calibration'
-  ? 'The ledger currently contains one historical calibration benchmark. Live candidates remain private throughout hand verification and author review.'
-  : 'Historical calibrations and signed public audit records. Live candidates remain private throughout hand verification and author review.';
+records.sort((a,b) => a.data.paper_id.localeCompare(b.data.paper_id));
+const description = 'Two blind rediscoveries of published corrections anchor the materials pilot. Only these historical benchmarks are named here.';
 ---
 <Article title="Verified Audit Ledger" label="Open-source preview · In development"
   {description}
-  contents={[['records','Public record'],['policy','Publication policy'],['updates','RSS updates']]}
+  contents={[['policy','Responsible disclosure'],['records','Public benchmarks'],['liu-2013','Carbyne'],['meyer-2012','Graphene'],['updates','RSS updates']]}
   next={['/method#review','Read the due-process protocol']}>
+  <section id="policy">
+    <h2>Responsible disclosure policy</h2>
+    <p class="note"><strong>Quarantine controls reuse.</strong> It does not authorize publication. Six human-verified papers without published corrections remain unnamed pending author notification. Fourteen additional machine-flagged papers await human PDF checks.</p>
+    <ol>
+      <li><strong>Reproduce the evidence.</strong> Verify each Tier A calculation against the published journal PDF, check existing corrections and sample cases for blind rechecks.</li>
+      <li><strong>Contact authors privately.</strong> Send the derivation and allow at least 30 days from notification for a reply. Silence establishes nothing.</li>
+      <li><strong>Adjudicate before naming.</strong> Review replies, corrections and competing readings. Only a signed human decision can release a resolved Tier A finding. Tier B caveats stay outside the ledger.</li>
+    </ol>
+    <p>We describe <a href="/method#cases">five anonymized error classes</a> without publishing the identities or source records of those papers.</p>
+  </section>
   <section id="records">
+    <h2>Public calibration benchmarks</h2>
+    <p>The team withheld the published corrections until it recorded each reconstruction. The comparison below separates what CI4Sci calculated from what the journals published. Citation counts reflect the pilot snapshot. They do not measure how many papers relied on a particular calculation.</p>
     {records.map(({id,data,Content}) =>
       <div id={id} class="record">
         <p class="label">{data.status === 'calibration' ? 'Historical calibration' : 'Adjudicated entry'}</p>
@@ -22,18 +33,13 @@ const description = records.length === 1 && records[0].data.status === 'calibrat
         <dl>
           <div><dt>Discipline</dt><dd>{data.discipline}</dd></div>
           <div><dt>{data.status === 'calibration' ? 'Citation checked' : 'Verified'}</dt><dd><time datetime={data.verified_date}>{data.verified_date}</time></dd></div>
-          {data.erratum_doi && <div><dt>Erratum DOI</dt><dd><a href={'https://doi.org/'+data.erratum_doi}>{data.erratum_doi}</a></dd></div>}
+          {data.erratum_doi && <div><dt>Correction DOI</dt><dd><a href={'https://doi.org/'+data.erratum_doi}>{data.erratum_doi}</a></dd></div>}
         </dl>
         <p>{data.summary}</p>
         <h3>Fingerprint rule</h3><p>{data.fingerprint_rule}</p>
         <Content/>
       </div>
     )}
-  </section>
-  <section id="policy">
-    <h2>Publication policy</h2>
-    <p>New audit entries require Tier A evidence, a manual check against the published journal PDF, private author notification and at least 30 days for a reply. A human must adjudicate the evidence and any response before publication.</p>
-    <p>The date on a historical calibration records a citation check. It conveys no audit verdict.</p>
   </section>
   <section id="updates">
     <h2>Follow the ledger</h2>
@@ -42,7 +48,8 @@ const description = records.length === 1 && records[0].data.status === 'calibrat
   </section>
 </Article>
 <style>
-  .record + .record { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 38px }
+  .record { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 38px }
+  .record h2 { font-size: clamp(1.62rem,2.4vw,2rem); line-height: 1.24 }
   .record .label { background: var(--tint); padding: 5px 10px; border-radius: 4px; margin-bottom: 18px }
   dl { display: flex; flex-wrap: wrap; border-block: 1px solid var(--line); gap: 16px 42px; padding-block: 16px; margin-block: 24px 28px }
   dt { color: var(--soft); font-size: .81rem; margin-bottom: 3px }

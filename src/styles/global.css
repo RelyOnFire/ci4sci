@@ -128,3 +128,6 @@ footer { border-top: 1px solid var(--line) }
   .end { padding-block: 32px }
   .section-head { gap: 14px; margin-bottom: 24px }
 }
+
+.math { font-family: var(--serif); color: var(--ink); font-variant-numeric: lining-nums; white-space: nowrap; letter-spacing: 0 }
+.math sub, .math sup { font-size: .73em; line-height: 0 }

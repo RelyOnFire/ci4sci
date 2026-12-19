@@ -1,0 +1,42 @@
+<section id="cases">
+  <h2>Five anonymized case studies</h2>
+  <p>These examples show what a reviewer can check using typeset equations, tables and stated assumptions alone. No separate source data files were needed. The numerical effects describe the pilot’s recalculations under those assumptions.</p>
+  <p class="note"><strong>Responsible disclosure.</strong> Six human-checked papers await private author notification. These five examples illustrate error classes, without a paper-by-paper index. We withhold identifying details and reserve public adjudication until after the <a href="/ledger#policy">author response period</a>.</p>
+
+  <div class="case">
+    <p class="label">Case study A · Elasticity</p>
+    <h3>Two ways to infer a sheet’s stiffness</h3>
+    <p>In an equibiaxial molecular dynamics fit, dropping <span class="math">(1 − ν)</span> from the conversion between energy curvature and the two-dimensional Young’s modulus <span class="math"><i>E</i><sup>2D</sup></span> shifted the absolute modulus estimate by <strong>+20%</strong>. In a circular-membrane AFM indentation fit, omitting the Poisson-dependent prefactor <span class="math"><i>q</i><sup>3</sup></span> shifted the estimate by <strong>−6%</strong>.</p>
+  </div>
+
+  <div class="case">
+    <p class="label">Case study B · Crystal symmetry</p>
+    <h3>Pressure should preserve the stated symmetry</h3>
+    <p>The pressure-dependent modulus equations omitted the third-order elastic constant <span class="math"><i>C</i><sub>122</sub></span>. Under hydrostatic loading the resulting equations predicted different in-plane stiffnesses along directions related by the hexagonal lattice’s threefold rotational symmetry.</p>
+  </div>
+
+  <div class="case">
+    <p class="label">Case study C · Units and reciprocity</p>
+    <h3>Consistent dimensions can hide a scale error</h3>
+    <p>A specific modulus expressed numerically in MJ/kg carried a label of m²/s². The missing multiplier is <span class="math">10<sup>6</sup></span>, since <span class="math">1 MJ/kg = 10<sup>6</sup> m²/s²</span>. The Föppl–von Kármán flexibility calculation also dropped a factor of 6.2415 when converting energy scales (<span class="math">1 aJ ≈ 6.2415 eV</span>).</p>
+    <p>Using the paper’s notation for Poisson ratios and stiffnesses, the tabulated values failed the orthotropic linear-elastic reciprocity check <span class="math"><i>σ</i><sub>x</sub>/<i>C</i><sub>x</sub> = <i>σ</i><sub>y</sub>/<i>C</i><sub>y</sub></span>.</p>
+  </div>
+
+  <div class="case">
+    <p class="label">Case study D · Dissipation</p>
+    <h3>Integrate over the full cycle</h3>
+    <p>For modified Kelvin–Voigt damping, the angular integral over a cycle is <span class="math" aria-label="the integral from zero to two pi of cosine squared theta d theta equals pi">∫<sub>0</sub><sup>2π</sup> cos² θ dθ = π</span>. Using 1 instead dropped a factor of π from the viscous dissipation equations.</p>
+    <p>The resulting estimate <span class="math"><i>Q</i> ≈ 7.4</span> also prompted review of the “high-Q” description. That qualitative label alone cannot establish a Tier A error.</p>
+  </div>
+
+  <div class="case">
+    <p class="label">Case study E · Two-hop composition</p>
+    <h3>Which strain enters the law?</h3>
+    <p>A bulge-test Grüneisen derivation used a hypothetical clamped strain in place of actual lattice strain. Recomputing the exponent gave <span class="math">−1</span> in place of <span class="math">−3/2</span>. The firewall stopped the chain before a downstream molecular dynamics law could also mix plane-strain and uniaxial moduli.</p>
+  </div>
+</section>
+<style>
+  .case { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 22px }
+  .case h3 { margin-top: 8px }
+  .case p { text-wrap: pretty }
+</style>

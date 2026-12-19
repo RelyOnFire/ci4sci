@@ -18,16 +18,16 @@ const layers = [
   },
   {
     title: 'Human adjudication',
-    brief: 'A human reviewer signs the decision before a law enters the graph.',
+    brief: 'A reviewer checks the published PDF and signs any public finding.',
     icon: 'M16 2 4 7v7c0 8 6 13 12 16 6-3 12-8 12-16V7z M10 15l4.5 4.5L22 12'
   }
 ];
 ---
-<section class="section tinted" aria-labelledby="stack">
+<section class="section" aria-labelledby="stack">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">System architecture</p>
+        <p class="eyebrow">Stage 0 · Verification protocol</p>
         <h2 id="stack">The four-layer epistemic stack</h2>
       </div>
       <button id="expand" class="text-link" type="button" aria-controls="layers"><span>Expand all</span><Icon name="plus" size={16}/></button>
@@ -47,18 +47,20 @@ const layers = [
             </summary>
             <div class="detail">
               {i === 0 && <p>Use SI dimensional algebra, <code>statcheck</code> for NHST, regression <code>β/SE</code>, GRIM/DEBIT consistency tests and TEI XML table checks where applicable.</p>}
-              {i === 1 && <p>A frontier model reconstructs the calculation from the stated inputs. Run it with <code>python3 -I</code> in a separate sandbox, then unblind the answer and compare.</p>}
-              {i === 2 && <p>Defence counsel tests alternate readings, rounding, statistical conventions and extraction errors before any candidate reaches a reviewer.</p>}
-              {i === 3 && <p>The typed-law firewall admits <code>clean_audited</code> bricks and blocks <code>quarantined_error</code> bricks. Search eligible chains for cross-paper contradictions.</p>}
+              {i === 1 && <p>In Stage 1 a frontier model reconstructs the calculation from the stated inputs. Run it with <code>python3 -I</code> in a separate sandbox, then unblind the answer and compare.</p>}
+              {i === 2 && <p>In Stage 2 the independent model tests alternate readings, rounding, statistical conventions and extraction errors before any candidate reaches a reviewer.</p>}
+              {i === 3 && <p>The prototype blocks unresolved Tier A candidates immediately. Human review, private author notice and a response period precede any named listing. <a href="/method#review">Read the protocol</a>.</p>}
             </div>
           </details>
           {i < 3 && <span class="connector" aria-hidden="true"><Icon name="arrow" size={21}/></span>}
         </li>
       )}
     </ol>
+    <a class="text-link protocol" href="/method">Explore the method <Icon name="arrow"/></a>
   </div>
 </section>
 <style>
+  .protocol { margin-top: 26px }
   #expand { color: var(--accent); display: none; align-self: flex-end; padding: 8px 0 }
   :global(.js) #expand { display: flex }
   ol { --gap: 32px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--gap); list-style: none; padding: 0 }

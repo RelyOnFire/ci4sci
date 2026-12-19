@@ -1,10 +1,12 @@
 # CI4Sci
 
-Continuous Integration for Science — Pre-Submission Verification & Epistemic Firewall for Formal Discovery
+Continuous Integration for Science — Stage 0 Epistemic Firewall for AI-for-Science & Autoformalization
 
-This is the Astro source for the public website. It builds five public pages, an unlisted brand comparison, a custom 404, RSS, robots.txt, a sitemap and a downloadable JSON Schema. The only literature record is the [published Meyer et al. erratum](https://doi.org/10.1103/PhysRevLett.110.239902), used as a blind calibration reference.
+The [materials science pilot](https://ci4sci.org/#pilot) reports the project’s 19 December 2026 snapshot of 33 papers and 244 typed laws. The public ledger and RSS feed name only two calibration benchmarks with published corrections, [Meyer et al.](https://doi.org/10.1103/PhysRevLett.110.239902) and [Liu et al.](https://doi.org/10.1021/acsnano.7b02463). The [disclosure policy](https://ci4sci.org/ledger#policy) governs any new listing.
 
-The GitHub Action and Audit Ledger are open-source previews under active development. The example tag, inputs and modes describe a proposed interface. This repository contains no Action implementation, live audit output, private leads, manuscript uploader or model credentials. Creating a Git tag here would not implement the Action.
+This Astro site builds five public pages, an unlisted brand comparison, a custom 404, RSS, robots.txt, a sitemap and a downloadable JSON Schema. The GitHub Action and Audit Ledger are open-source previews under active development. The example tag, inputs and modes describe a proposed interface. This repository contains no Action implementation, per-paper audit files, private leads, manuscript uploader or model credentials.
+
+[Closed beta requests](https://ci4sci.org/#beta) open a public GitHub issue. Share only a broad subfield and a count of 2–5 papers. Keep identifying details, findings and manuscripts out of GitHub.
 
 ## Run locally
 
@@ -60,11 +62,12 @@ Cloudflare references include [Git integration](https://developers.cloudflare.co
 - **Repository** — Edit the public link in `src/lib/site.ts` if the placeholder changes. The workflow reference in `src/lib/workflows.ts` is separate because a website repository and an Action repository can differ. The tests enforce the current preview reference.
 - **Visuals** — Source Serif 4, Inter and IBM Plex Mono are local Latin WOFF2 assets with SIL Open Font License notices in `public/licenses/`. The plot is a synthetic mathematical illustration. Regenerate it with `node scripts/surface.mjs`. The 1200×630 sharing image is a separate, finished static asset.
 - **Theme and interaction** — The small local script stores only the theme preference in the browser. The layer disclosures, physical-law example, content and navigation work without JavaScript. The CSP permits inline styles for Astro’s build-time syntax highlighting and restricts scripts to this origin.
-- **Firewall** — The interactive cases are educational illustrations. The downloadable draft schema and displayed source come from one JSON file. The schema validates structure. It cannot certify a paper, check dimensional equivalence or verify a human signature.
+- **Pilot** — Maintain public aggregates in `src/lib/pilot.ts`. Check the snapshot date, dashboard, anonymized examples and disclosure text together. Update `tests/pilot.test.mjs` when releasing a new snapshot. The build checks both evidence levels of the blocked lane, the totals, the public records and the beta link.
+- **Firewall** — The interactive cases are educational illustrations. The [downloadable v2 draft](https://ci4sci.org/physical-law.schema.json) and displayed source come from one JSON file. The draft replaces the [previous schema](https://github.com/RelyOnFire/ci4sci/blob/ad78c49b13d26316f4de7df31f574bc2978729b2/src/lib/physical-law.schema.json) at the same URL. It requires seven additional physical context fields and uses three admission states. The schema validates structure. It cannot certify a paper, check dimensional equivalence or verify a human signature.
 
 ## Brand assets
 
-Change `ACTIVE_MARK` in [src/config/brand.ts](src/config/brand.ts) from `turnstile` to `euclidean` and rebuild to change the header, footer and favicon together. To compare the designs, open `/brand` directly. The page stays out of site navigation and the sitemap and requests `noindex, nofollow`.
+Change `ACTIVE_MARK` in [src/config/brand.ts](src/config/brand.ts) to either `euclidean` or `turnstile` and rebuild to change the header, footer and favicon together. To compare the designs, open `/brand` directly. The page stays out of site navigation and the sitemap and requests `noindex, nofollow`.
 
 **Sample badges only.** “Tier-A passing” illustrates how a result would look. Neither badge reports a live check or certifies a manuscript.
 
@@ -116,15 +119,18 @@ ci4sci/
 │   ├── components/
 │   │   ├── BrandLockup.astro
 │   │   ├── BrandMark.astro
+│   │   ├── Cases.astro
 │   │   ├── CodeBlock.astro
 │   │   ├── Composition.astro
 │   │   ├── Icon.astro
+│   │   ├── Pilot.astro
 │   │   ├── Stack.astro
 │   │   └── Wordmark.astro
 │   ├── config/
 │   │   └── brand.ts
 │   ├── content/
 │   │   └── ledger/
+│   │       ├── liu-2013.md
 │   │       └── meyer-2012.md
 │   ├── fonts/
 │   │   ├── ibm-plex-mono-latin-500-normal.woff2
@@ -137,6 +143,7 @@ ci4sci/
 │   ├── lib/
 │   │   ├── ledger.ts
 │   │   ├── physical-law.schema.json
+│   │   ├── pilot.ts
 │   │   ├── site.ts
 │   │   └── workflows.ts
 │   ├── pages/
@@ -158,6 +165,7 @@ ci4sci/
 │   └── surface.svg
 ├── tests/
 │   ├── brand.test.mjs
+│   ├── pilot.test.mjs
 │   └── static.test.mjs
 ├── .gitignore
 ├── .node-version

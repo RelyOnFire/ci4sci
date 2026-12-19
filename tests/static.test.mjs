@@ -103,6 +103,8 @@ test('downloaded JSON Schema and the copyable example match', () => {
   assert.equal(schema.additionalProperties, false);
   assert.equal(schema.$defs.dim.minItems,7);
   assert.equal(schema.$defs.dim.maxItems,7);
-  assert.deepEqual(schema.properties.audit_status.enum, ['pending','clean_audited','quarantined_error']);
+  assert.deepEqual(schema.properties.audit_status.enum, ['ADMITTED','ADMITTED_WITH_WARNINGS','BLOCKED']);
+  for (const key of ['structural_scale','defect_topology','loading_mode','field_type',
+    'temperature_k','frequency_hz','validity_assumptions']) assert.ok(schema.required.includes(key));
   assert.deepEqual(schema.required, Object.keys(schema.properties));
 });

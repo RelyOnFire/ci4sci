@@ -6,7 +6,7 @@ import { ACTIVE_MARK, markPath } from '../config/brand';
 import {repository, routes, subtitle} from '../lib/site';
 interface Props { title?: string; description?: string; error?: boolean; robots?: string }
 const {title, description = subtitle, error = false, robots} = Astro.props;
-const heading = title ? title + ' · CI4Sci' : 'CI4Sci — Continuous Integration for Science';
+const heading = title ? title + ' · CI4Sci' : 'CI4Sci — Stage 0 Epistemic Firewall for Scientific AI';
 const path = (Astro.url.pathname === '/index.html' ? '/' : Astro.url.pathname).replace(/\.html$/, '');
 const canonical = new URL(path, Astro.site);
 const image = new URL('/sharing.png', Astro.site);

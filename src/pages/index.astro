@@ -1,27 +1,58 @@
 ---
 import Site from '../layouts/Site.astro';
+import Pilot from '../components/Pilot.astro';
+import { pilot } from '../lib/pilot';
+import { betaRequest } from '../lib/site';
 import Stack from '../components/Stack.astro';
 import Icon from '../components/Icon.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import { latex } from '../lib/workflows';
 import plot from '../surface.svg?url';
 ---
-<Site>
+<Site description="CI4Sci checks the physics in research papers before autoformalization. Explore the materials pilot, typed laws and closed beta.">
   <section class="wrap hero" aria-labelledby="headline">
     <div class="copy">
-      <p class="eyebrow">Open-source preview</p>
-      <h1 id="headline">Continuous Integration<br/> for <em>Science.</em></h1>
-      <p class="lead">Lean checks that a proof follows from its premises. CI4Sci checks the evidence behind them for unit errors, statistical contradictions, table mismatches and failed replications before publication.</p>
+      <p class="eyebrow">Stage 0 · Epistemic firewall</p>
+      <h1 id="headline">Check the physics<br/>before the <em>proof.</em></h1>
+      <p class="lead">Lean can verify a deduction even if the source equation is missing a factor of π. CI4Sci checks equations, units and tables in LaTeX and PDF papers before systems like FormalGen turn them into formal premises.</p>
       <div class="actions">
-        <a class="button primary" href="/method">Explore the method <Icon name="arrow"/></a>
-        <a class="button" href="/action"><Icon name="code" size={19}/>View Action spec</a>
+        <a class="button primary" href="#pilot">Explore the pilot <Icon name="arrow"/></a>
+        <a class="button" href="#beta">Closed beta</a>
       </div>
     </div>
     <div class="plate">
       <img src={plot} alt="" width="620" height="456" fetchpriority="high" />
     </div>
   </section>
+  <Pilot/>
+  <section class="section tinted">
+    <div class="wrap split bridge">
+      <div>
+        <p class="eyebrow">AI-for-Science · Autoformalization</p>
+        <h2>One missing factor can travel through many proofs</h2>
+      </div>
+      <div>
+        <p>A dropped <span class="math">(1 − ν)</span> or a missed <span class="math">10<sup>6</sup></span> conversion can survive extraction into a formal system. As the number of possible chains grows combinatorially, every derivation using that premise can inherit the error before simulation begins.</p>
+        <p>CI4Sci reconstructs continuum equations, checks symmetries and compares the paper’s claims with its tables. In the pilot, context checks removed {pilot.eliminated} false contradictions and left {pilot.discrepancies} discrepancies under matching conditions. The firewall intercepted {pilot.blockedChains} two-hop chains and admitted one multiscale chain for composition.</p>
+        <a class="text-link" href="/firewall#paths">Trace both chain decisions <Icon name="arrow"/></a>
+      </div>
+    </div>
+  </section>
   <Stack/>
+  <section class="section tinted" id="beta" aria-labelledby="beta-title">
+    <div class="wrap split bridge">
+      <div>
+        <p class="eyebrow">What’s next · Closed beta</p>
+        <h2 id="beta-title">Test the firewall in your subfield</h2>
+        <p>Next we plan to run the Stage 2 checks for Tier A errors and Tier B caveats on {pilot.expansion} more mechanics papers, bringing the cohort to about {pilot.papers + pilot.expansion}. We want to see where more laws can form certified chains and where the firewall should still block them.</p>
+      </div>
+      <div>
+        <p>We invite condensed-matter physicists, computational mechanicians and materials scientists to test the prototype on <strong>2–5 papers or pre-submission manuscripts</strong>. Help us distinguish Tier A errors from Tier B caveats and identify physical conditions the types miss.</p>
+        <a class="button primary" href={betaRequest}>Request early access <Icon name="external"/></a>
+        <p class="privacy">GitHub requests are public. Share only your subfield and paper count. Keep manuscripts, paper identifiers, contact details and findings out of the issue.</p>
+      </div>
+    </div>
+  </section>
   <section class="section">
     <div class="wrap split">
       <div>
@@ -34,18 +65,9 @@ import plot from '../surface.svg?url';
       <CodeBlock source={latex} />
     </div>
   </section>
-  <section class="section tinted">
-    <div class="wrap split bridge">
-      <div><p class="eyebrow">Epistemic firewall</p><h2>What goes into a proof?</h2></div>
-      <div>
-        <p>A proof assistant such as Lean can check that a conclusion follows from its premises. It can’t establish that a measurement was transcribed correctly. CI4Sci checks that evidence before a law enters a formal discovery system such as FormalGen.</p>
-        <a class="text-link" href="/firewall">Explore the firewall <Icon name="arrow"/></a>
-      </div>
-    </div>
-  </section>
 </Site>
 <style>
-  .hero { display: grid; grid-template-columns: 54% 46%; align-items: center; padding-block: clamp(58px,5.1vw,83px) clamp(65px,5.55vw,88px) }
+  .hero { display: grid; grid-template-columns: 54% 46%; align-items: center; padding-block: clamp(58px,5.1vw,83px) clamp(48px,4.4vw,70px) }
   .copy { z-index: 1 }
   .hero .eyebrow { margin-bottom: 24px }
   .hero h1 { font-size: min(5.04vw,4.29rem); letter-spacing: -.046em; line-height: 1.045; font-weight: 525; text-wrap: initial }
@@ -59,7 +81,11 @@ import plot from '../surface.svg?url';
   .split p:not(.eyebrow) { margin-top: 20px; line-height: 1.76 }
   .split .text-link { margin-top: 24px }
   .bridge { align-items: start }
-  .bridge p:not(.eyebrow) { margin: 0 }
+  .bridge > div > p:first-child { margin-top: 0 }
+  .bridge .button { margin-top: 24px }
+  .bridge .privacy { font-size: .865rem; color: var(--soft); margin-top: 13px }
+  .bridge .eyebrow { line-height: 1.6 }
+  .bridge h2 { max-width: 22ch }
   @media(max-width:960px) {
     .hero { grid-template-columns: 56% 44% }
     .plate { margin-left: -5% }
@@ -75,11 +101,12 @@ import plot from '../surface.svg?url';
     .split { grid-template-columns: minmax(0,1fr); gap: 29px }
   }
   @media(max-width:520px) {
-    .hero h1 { font-size: 13.15vw; line-height: 1.01 }
+    .hero h1 { font-size: 11.3vw; line-height: 1.01 }
     .actions a { padding-inline: 12px; font-size: .8125rem; gap: 7px }
     .hero .eyebrow { margin-bottom: 20px }
   }
   @media(max-width:364px) {
+    .hero .eyebrow { letter-spacing: .055em }
     .actions a { width: 100% }
   }
   @media(max-width:390px) {

@@ -1,15 +1,26 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "CI4Sci typed physical law",
+  "title": "CI4Sci typed physical law v2 (public draft)",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "material_system", "input_qty", "input_unit", "input_si_dim",
+    "material_system", "structural_scale", "defect_topology", "loading_mode",
+    "field_type", "temperature_k", "frequency_hz", "validity_assumptions",
+    "input_qty", "input_unit", "input_si_dim",
     "validity_bounds", "output_qty", "output_unit", "output_si_dim",
     "equation_expr", "audit_status"
   ],
   "properties": {
     "material_system": { "$ref": "#/$defs/text" },
+    "structural_scale": { "$ref": "#/$defs/text" },
+    "defect_topology": { "$ref": "#/$defs/text" },
+    "loading_mode": { "$ref": "#/$defs/text" },
+    "field_type": { "$ref": "#/$defs/text" },
+    "temperature_k": { "$ref": "#/$defs/condition" },
+    "frequency_hz": { "$ref": "#/$defs/condition" },
+    "validity_assumptions": {
+      "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true
+    },
     "input_qty": { "$ref": "#/$defs/text" },
     "input_unit": { "$ref": "#/$defs/text" },
     "input_si_dim": { "$ref": "#/$defs/dim" },
@@ -24,11 +35,22 @@
     "output_si_dim": { "$ref": "#/$defs/dim" },
     "equation_expr": { "$ref": "#/$defs/text" },
     "audit_status": {
-      "enum": ["pending", "clean_audited", "quarantined_error"]
+      "enum": ["ADMITTED", "ADMITTED_WITH_WARNINGS", "BLOCKED"]
     }
   },
   "$defs": {
     "text": { "type": "string", "pattern": "\\S" },
+    "condition": {
+      "description": "Value, closed range or null. Unknown conditions cannot authorize a required match.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "number", "minimum": 0 },
+        {
+          "$ref": "#/$defs/interval",
+          "properties": { "min": { "minimum": 0 }, "max": { "minimum": 0 } }
+        }
+      ]
+    },
     "dim": {
       "type": "array",
       "description": "Exponents of m, kg, s, A, K, mol, cd, in order.",
