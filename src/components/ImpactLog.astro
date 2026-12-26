@@ -1,0 +1,37 @@
+---
+import {programs} from '../lib/programs';
+---
+<section id="impact">
+  <h2>Confirmed impact log</h2>
+  <p>A confirmation records what an author acknowledged. A version check can close a case without contacting anyone. Entries stay anonymous unless an author agrees to be named or a correction is published.</p>
+  {programs.dossiers.map(item => (
+    <div class="outcome" data-disclosure-status={item.disclosure_status}>
+      {item.disclosure_status==='confirmed_anonymous' && <>
+        <p class="label">Author confirmed</p>
+        <h3>A dose equation and its model label</h3>
+        <p>The Methods section of a published paper labels the Kinchin–Pease expression as NRT. For this comparison the NRT expression includes a displacement-efficiency factor of 0.8.</p>
+        <dl>
+          <div><dt>Printed · Kinchin–Pease</dt><dd class="math">(<i>n</i>/<i>N</i>) × <i>E</i><sub>recoil</sub> / (2<i>E</i><sub>d</sub>)</dd></div>
+          <div><dt>NRT convention</dt><dd class="math"><strong>0.8</strong> × (<i>n</i>/<i>N</i>) × <i>E</i><sub>recoil</sub> / (2<i>E</i><sub>d</sub>)</dd></div>
+        </dl>
+        <p>The corresponding author confirmed the labeling mistake. This confirmation concerns the written expression. It does not establish a change to the simulation results or a published correction.</p>
+      </>}
+      {item.disclosure_status==='resolved_anonymous' && <>
+        <p class="label">Resolved in print</p>
+        <h3>A version check prevented unnecessary outreach</h3>
+        <p>The <code>ARXIV_PREDATES_JOURNAL</code> check prompted a comparison of a preprint’s anisotropy remark and axis labels against the open-access accepted manuscript.</p>
+        <p>The accepted manuscript defines the axes explicitly and omits the preprint’s reversed side remark. The pipeline excluded the case from outreach. CI4Sci makes no claim of an error in the journal version.</p>
+      </>}
+    </div>
+  ))}
+  {programs.dossiers.length===0 && <p>No public entries.</p>}
+</section>
+<style>
+  .outcome { border-top: 1px solid var(--line); margin-top:26px; padding-top:24px }
+  .outcome h3 { margin-top:6px }
+  dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); margin-block:20px; background:var(--wash); gap:1px }
+  dl div { padding:15px 20px; border-left:2px solid var(--edge) }
+  dt { font-size:.9rem; color:var(--soft) }
+  dd { margin-top:4px; font-size:1.13rem; color:var(--ink) }
+  dd strong { color:var(--accent) }
+</style>

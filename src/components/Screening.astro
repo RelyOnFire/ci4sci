@@ -1,0 +1,44 @@
+---
+import CodeBlock from './CodeBlock.astro';
+const server = {command:'uvx',args:['ci4sci-mcp']};
+const desktop = JSON.stringify({mcpServers:{ci4sci:server}},null,2);
+const start = [server.command,...server.args].join(' ');
+const cli = 'claude mcp add --transport stdio ci4sci -- ' + start;
+---
+<section id="sweep">
+  <h2>Weekly preprint screening</h2>
+  <p>A local <code>systemd --user</code> timer runs on Sundays at 09:00 CET. With <code>Persistent=true</code>, a missed run can start when the timer becomes active again. Each sweep balances arXiv submissions across energy materials, superconductivity and fusion or plasma physics.</p>
+  <ol>
+    <li><strong>Screen.</strong> Deterministic checks flag suspect units, bounds and equations. On PDF-only preprints, the local RTX A1000 runs MinerU OCR where needed. DINOv2 and OpenCV compare figures offline against a December cache of over 1,780 figures. Similarity alone cannot establish misuse.</li>
+    <li><strong>Recompute.</strong> One model reconstructs the calculation. An independent model challenges it. Reviewers use SymPy or a numerical check to test the result under the paper’s assumptions.</li>
+    <li><strong>Compare versions.</strong> Check the journal PDF before outreach. If the journal version already resolves the issue, exclude the preprint flag. Pending checks stay private. <a href="/ledger#impact">See the public outcomes</a>.</li>
+  </ol>
+  <h3>How the field counts work</h3>
+  <p>Each field counts papers with a recomputation run (Stage 2a) and a cross-model verification run (Stage 2b) separately. Repeat runs count once per paper per stage. Fetched counts cover available LaTeX or PDF sources.</p>
+  <p>Each Tier A finding with verdict <code>CONFIRMED</code> or <code>PARTLY</code> and major, moderate or minor severity contributes one row. The paper count deduplicates those rows. Findings resolved in print, rejected on review or on hold for a journal check do not count. This rule does not require an individual PDF check or an author reply. The <a href="/ledger#policy">public release rules</a> are separate.</p>
+  <p class="note">The timer runs on the audit workstation. The <a href="/explorer#programs">public counts</a> change only after a reviewed export and site rebuild.</p>
+</section>
+<section id="mcp">
+  <h2>Run CI4Sci via MCP</h2>
+  <p>Claude Desktop, Claude Code and Cursor can call the deterministic checks through the Model Context Protocol (MCP). Server v0.2.2 supports local stdio and Streamable HTTP. These examples use stdio.</p>
+  <p><strong>Before starting</strong>, install <code>uv</code> (which provides <code>uvx</code>). The public skills pack is separate. This configuration installs <code>ci4sci-mcp</code> v0.2.2 from PyPI using Python MCP SDK 2.4.0.</p>
+  <h3>Start the server directly</h3>
+  <p>For a standalone check, run the command below. It waits for a client on standard input. Stop it with Ctrl+C. The two clients below start their own process.</p>
+  <CodeBlock source={start} language="bash" name="uvx · stdio" copyLabel="CI4Sci MCP startup command"/>
+  <h3>Claude Desktop</h3>
+  <p>Open Settings → Developer → Edit Config. Merge the <code>ci4sci</code> entry into <code>mcpServers</code> in <code>claude_desktop_config.json</code> and restart the app. If the app cannot find <code>uvx</code>, use its absolute path. Cursor accepts the same server entry in its MCP configuration.</p>
+  <CodeBlock source={desktop} language="json" name="Claude Desktop · stdio" copyLabel="Claude Desktop MCP configuration"/>
+  <h3>Claude Code</h3>
+  <p>Run this in your project directory. Verify the registration with <code>claude mcp get ci4sci</code>.</p>
+  <CodeBlock source={cli} language="bash" name="Claude Code · stdio" copyLabel="Claude Code MCP registration"/>
+  <p>From a local server checkout, use <code>uvx --from . ci4sci-mcp</code> or <code>.venv_sandbox/bin/python mcp_server.py</code>. For Streamable HTTP, append <code>--http</code> to the server command. Keep access restricted to trusted clients.</p>
+  <h3>Check the connection</h3>
+  <p>Ask the client to call <code>get_audit_protocol</code> to read the v3 rubric. The <code>audit_arxiv_paper</code> prompt guides a review. Try a public reference first.</p>
+  <ol>
+    <li><code>fetch_arxiv_paper</code> retrieves an arXiv source. Use <code>fetch_oa_pdf_text</code> for page-numbered text from a Gold OA journal PDF, <code>read_local_pdf_text</code> for user-downloaded journal PDFs (kept in memory, not cached), and <code>search_paper_text</code> to search arXiv sources, OA PDFs, or local PDFs by pattern with page numbers and offsets.</li>
+    <li><code>screen_paper_deterministic</code> with <code>domain=auto</code> selects checks by category. Read <code>anomalies</code> as flags to investigate. The separate <code>audit_surfaces</code> identify places to inspect, even when no anomaly was detected.</li>
+    <li>Use <code>run_sympy_verification</code> for a SymPy, NumPy or SciPy check in local Python (<code>python -I</code>, running with your user permissions — not a security sandbox). <code>vet_publication_status</code> compares arXiv and OpenAlex dates, looks for Crossref notices and returns available Gold OA links. <a href="#notices">Interpret the notice before drawing conclusions</a>.</li>
+  </ol>
+  <p>A preprint that predates a journal version needs a direct PDF comparison. A newer preprint can also differ from print. If no journal DOI is available, keep the finding at preprint status.</p>
+  <p class="note">The deterministic tools require no additional model API key or model tokens. The host model may incur charges and receive text from your session. Fetching papers and checking publication status can send identifiers over the network. Use a trusted environment for symbolic execution.</p>
+</section>

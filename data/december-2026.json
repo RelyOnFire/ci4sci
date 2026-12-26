@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-22",
+  "verticals": {
+    "energy_materials": {
+      "audited": 20,
+      "tier_a_findings": 20,
+      "papers_with_tier_a": 10,
+      "fetched": null,
+      "rechecked": 19
+    },
+    "fusion_plasma": {
+      "audited": 10,
+      "tier_a_findings": 8,
+      "papers_with_tier_a": 5,
+      "fetched": null,
+      "rechecked": 8
+    },
+    "superconductors": {
+      "audited": 19,
+      "tier_a_findings": 30,
+      "papers_with_tier_a": 12,
+      "fetched": 39,
+      "rechecked": 19
+    }
+  }
+}

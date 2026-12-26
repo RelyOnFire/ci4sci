@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+.env*
+*.log
+.DS_Store
+
+# The raw graph can contain unpublished paper identities.
+formalgen_firewall.json
+explorer_pilot.json
+
+# Local audit inputs and derived offline copy
+*.sqlite*
+*.db
+*.db-*
+*.local.json
+__pycache__/
+explorer/index.html

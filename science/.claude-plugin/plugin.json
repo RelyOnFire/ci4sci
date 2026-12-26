@@ -1,0 +1,8 @@
+{
+  "name": "ci4sci",
+  "version": "0.1.2",
+  "description": "First-principles symbolic physics verification (Tier-A/Tier-B) and upstream citation firewall.",
+  "license": "MIT",
+  "homepage": "https://ci4sci.org",
+  "repository": "https://github.com/RelyOnFire/ci4sci"
+}

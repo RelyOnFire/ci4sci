@@ -1,0 +1,84 @@
+---
+import { pilot } from '../lib/pilot';
+const topics = [
+  'Modulus conversion', 'Crystal symmetry', 'Units and reciprocity',
+  'Cycle integrals', 'Strain definition', 'Energy scaling',
+  'Fit and figure', 'Model normalization', 'Claimed exactness',
+];
+---
+<section id="cases">
+  <h2>Nine anonymized case studies</h2>
+  <p>These examples show what reviewers could test from equations, tables and figures in published PDFs without separate source data files. The results describe CI4Sci’s recalculations under the stated assumptions. We leave out exact values, named methods and journals because they could identify a paper.</p>
+  <p class="note"><strong>Responsible disclosure.</strong> We withhold the identities of {pilot.unpublishedFindings} papers with uncorrected findings pending private author notification and review. These examples illustrate error classes. Any named listing requires <a href="/ledger#policy">author due process and human sign-off</a>.</p>
+  <nav aria-label="Case studies">
+    {topics.map((topic, i) => <a href={'#case-' + String.fromCharCode(97+i)}><span class="label">{String.fromCharCode(65+i)}</span>{topic}</a>)}
+  </nav>
+
+  <div class="case" id="case-a">
+    <p class="label">Case study A · Modulus conversion</p>
+    <h3>Two conversions to one stiffness</h3>
+    <p>A calculation converted an energy curve into an in-plane stiffness without the Poisson-ratio term that biaxial loading requires. That raised the estimate by roughly a fifth. A separate fit left out a smaller geometric factor and moved its estimate the other way.</p>
+  </div>
+
+  <div class="case" id="case-b">
+    <p class="label">Case study B · Crystal symmetry</p>
+    <h3>Pressure should preserve the stated symmetry</h3>
+    <p>The equations for stiffness under pressure omitted one of the higher-order elastic constants. They then predicted different in-plane stiffnesses along directions that the crystal’s symmetry requires to be equal.</p>
+  </div>
+
+  <div class="case" id="case-c">
+    <p class="label">Case study C · Units and reciprocity</p>
+    <h3>Consistent dimensions can hide a scale error</h3>
+    <p>A stiffness per unit mass was calculated in one unit and labelled with another. The two units have the same dimensions but differ by a factor of a million. A second calculation combined electronvolts and joules without converting between them.</p>
+    <p>A table of directional properties also broke elastic reciprocity. For a linear elastic material, the ratio of Poisson’s ratio to stiffness must agree between the two directions.</p>
+  </div>
+
+  <div class="case" id="case-d">
+    <p class="label">Case study D · Cycle integrals</p>
+    <h3>Integrate over the full cycle</h3>
+    <p>Energy lost to damping must be integrated over a full cycle: <span class="math" aria-label="the integral from zero to two pi of cosine squared theta d theta equals pi">∫<sub>0</sub><sup>2π</sup> cos² θ dθ = π</span>. The paper’s equations dropped that factor of π.</p>
+    <p>The model also predicted the opposite amplitude dependence from the trend in the data. The measured values did not fit the paper’s description of the material as low-loss. A qualitative label alone cannot establish a Tier A error.</p>
+  </div>
+
+  <div class="case" id="case-e">
+    <p class="label">Case study E · Strain definition</p>
+    <h3>Which strain enters the law?</h3>
+    <p>A derivation used a hypothetical strain in place of the one the material experienced. This gave the wrong exponent in a correction formula. The quantity proposed as constant then varied by roughly a third across the paper’s own figure.</p>
+  </div>
+
+  <div class="case" id="case-f">
+    <p class="label">Case study F · Energy scaling</p>
+    <h3>How an exponent changes a scaling law</h3>
+    <p>An elastic energy estimate used the wrong power of an angle and counted one stiffness ratio twice. Correcting both replaces the predicted linear dependence on size with a weaker one.</p>
+    <p>We excluded a separate issue that the published version had already fixed.</p>
+  </div>
+
+  <div class="case" id="case-g">
+    <p class="label">Case study G · Fit and figure</p>
+    <h3>Does the printed fit reproduce the plotted curve?</h3>
+    <p>A fit should reproduce the curve in its figure when readers substitute the printed parameters. Here, the value at the start of the curve came out more than a third below the plotted one.</p>
+  </div>
+
+  <div class="case" id="case-h">
+    <p class="label">Case study H · Model normalization</p>
+    <h3>Does the trend survive the missing factors?</h3>
+    <p>An analytical model omitted a normalization factor and the dependence of an energy on length. Restoring both reverses the predicted trend under the model’s simplest assumptions, so the trend cannot be universal.</p>
+    <p>A reported high-temperature instability also depended on how the text defined it.</p>
+  </div>
+
+  <div class="case" id="case-i">
+    <p class="label">Case study I · Claimed exactness</p>
+    <h3>How close is an exact prediction?</h3>
+    <p>Predictions described as exact missed both the paper’s own simulation and an independent reference by more than twice the stated uncertainty.</p>
+    <p>Comparing the definitions in the text, an equation and a table exposed a factor of two in energy. We treat that inconsistency separately from the numerical difference.</p>
+  </div>
+</section>
+<style>
+  nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(204px,100%),1fr)); gap: 5px 16px; margin-top: 21px }
+  nav a { display: flex; align-items: baseline; gap: .75rem; padding: 6px 0; font-size: .89rem; text-decoration: none; font-weight: 500 }
+  nav a:hover { text-decoration: underline }
+  nav span { color: var(--soft) }
+  .case { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 22px }
+  .case h3 { margin-top: 8px }
+  .case p { text-wrap: pretty }
+</style>

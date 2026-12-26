@@ -1,0 +1,127 @@
+---
+import Article from '../layouts/Article.astro';
+import Icon from '../components/Icon.astro';
+import Composition from '../components/Composition.astro';
+import JsonLink from '../components/JsonLink.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { pilot, mismatches } from '../lib/pilot';
+import schema from '../lib/physical-law.schema.json?raw';
+const paths = [
+  { label: 'Blocked', name: 'Irradiation and fracture', steps: ['electron_dose', 'vacancy_density', 'youngs_modulus_2d', 'fracture_toughness'],
+    detail: 'A downstream estimate of fracture toughness depends on the stiffness inferred from irradiation. Quarantining the upstream law stops the derivation.' },
+  { label: 'Blocked', name: 'Irradiation and another prediction', steps: ['electron_dose', 'vacancy_density', 'youngs_modulus_2d', 'other_quantity'],
+    detail: 'The same stiffness also feeds a separate prediction in an anonymized paper. We withhold the final quantity, but it still depends on the same upstream calculation.' },
+  { label: 'Conditional', name: 'Fiber drawing and failure', steps: ['draw_ratio', 'weibull_modulus_strength', 'critical_stress'],
+    detail: 'Canonical quantity aliases let the Weibull strength parameter from one paper serve as the next paper’s input. The match holds only within the shared validity bounds.' },
+];
+---
+<Article title="Stage 0 epistemic firewall" label="FormalGen bridge · Materials prototype"
+  description="Before a law can enter a formal proof, CI4Sci checks the source, records the physical assumptions and tests whether another paper can use its output."
+  contents={[['bridge','Typed laws'],['gate','Admission rules'],['conflicts','Context checks'],['paths','Multi-paper chains'],['explorer','Explorer'],['chain','Try a connection'],['schema','JSON Schema']]}
+  next={['/method#cases','Read the case studies']}>
+  <section id="bridge">
+    <h2>Before autoformalization</h2>
+    <p><a href="https://arxiv.org/abs/2611.41809">FormalGen</a> formalizes physical mechanisms and uses Lean to check what follows from them. A proof is conditional on its premises. If the source omits a factor and the extraction copies the equation exactly, the proof can still type-check.</p>
+    <p>CI4Sci runs upstream. It checks the source calculation and represents each law as a typed node, or brick, in a knowledge graph. An edge means that one law’s output can serve as another’s input under the recorded conditions. As the number of possible paths grows combinatorially, blocking a single flawed brick stops every downstream path that depends on it.</p>
+    <h3>What changed in v2?</h3>
+    <p><a href="/#pilot">{pilot.scope}</a>. The {pilot.bricks} laws carry dependent types for the FormalGen bridge. A label like “graphene” alone cannot distinguish the stiffness of different structures or loading regimes.</p>
+    <dl class="fields">
+      <div><dt>Specimen</dt><dd><code>structural_scale</code> <code>defect_topology</code></dd></div>
+      <div><dt>Experiment</dt><dd><code>loading_mode</code> <code>field_type</code></dd></div>
+      <div><dt>Conditions</dt><dd><code>temperature_k</code> <code>frequency_hz</code></dd></div>
+      <div><dt>Assumptions</dt><dd><code>validity_assumptions</code></dd></div>
+    </dl>
+    <p class="note">Stage 0 checks the source physics before AI systems reuse it. A compatible connection still needs downstream proof and physical validation.</p>
+  </section>
+  <section id="gate">
+    <h2>Three admission lanes</h2>
+    <p><code>ADMITTED</code> laws passed Stage 2. A law marked <code>ADMITTED_WITH_WARNINGS</code> carries its Tier B methodological or reproducibility caveats into every use. Neither lane permits a known Tier A error.</p>
+    <p><code>BLOCKED</code> quarantines both human-verified Tier A errors and cross-model findings awaiting PDF checks, including partial confirmations. The <a href="/#pilot">pilot table</a> reports the two evidence levels separately. A block never publishes a finding.</p>
+    <ol>
+      <li><strong>Match quantities.</strong> Normalize aliases and convert units. Check reference states and SI dimension vectors. Torque and energy have identical dimensions but different meanings.</li>
+      <li><strong>Intersect physical domains.</strong> Require matching or compatible types. For closed intervals, the larger lower bound must not exceed the smaller upper bound. Defer a connection if required information is absent.</li>
+      <li><strong>Preserve dependencies.</strong> Carry warnings, intersected bounds and assumptions forward. If a law is quarantined, invalidate all dependent paths while leaving independent chains eligible.</li>
+    </ol>
+  </section>
+  <section id="conflicts">
+    <h2>Which contradictions survive?</h2>
+    <p>Flat material tags produced {pilot.candidates} candidate disagreements. The v2 checks excluded {pilot.eliminated} comparisons across different physical conditions or dimensions. This count describes the comparison filter, not the accuracy of manuscript review. A uniaxial test and an equibiaxial test, for example, need not return the same effective modulus.</p>
+    <figure class="chart">
+      <figcaption class="label">Comparisons excluded by context</figcaption>
+      <ul>
+        {mismatches.map(m =>
+          <li>
+            <div class="bar-title"><strong>{m.label}</strong><span>{m.count}</span></div>
+            <div class="track" aria-hidden="true"><div style={{width: m.count / pilot.eliminated * 100 + '%'}}></div></div>
+            <small>{m.example}</small>
+          </li>
+        )}
+      </ul>
+    </figure>
+    <p><strong>{pilot.discrepancies} physical discrepancies remain under matching conditions.</strong> These include {pilot.admittedVsBlocked} pairs comparing a cleared law with a blocked one (<code>admitted_vs_blocked</code>) and {pilot.warnVsWarn} pairs where both carry caveats (<code>warn_vs_warn</code>).</p>
+    <p>A disagreement alone cannot identify which law needs revision. Even two cleared laws (<code>clean_vs_clean</code>) can disagree. Check uncertainty, boundary conditions and omitted physics before assigning a cause.</p>
+  </section>
+  <section id="paths">
+    <h2>How one law affects several predictions</h2>
+    <p>The firewall blocked {pilot.blockedChains} of {pilot.chains} candidate chains. Several paths can share one source. A block counts a path withheld from composition, even when a model flag still awaits human review.</p>
+    <p>Reviewers checked every link in <strong>{pilot.verifiedCascades} blocked three-hop chains</strong> against the published journal PDFs. The two examples below share their first two steps. The firewall also found <strong>{pilot.conditionalChains} conditionally admissible {pilot.conditionalChains === 1 ? "chain" : "chains"}</strong>. The fiber example crosses material scales.</p>
+    {paths.map(({label,name,steps,detail}) =>
+      <figure class="path">
+        <figcaption><span class="label">{label}</span><strong>{name}</strong></figcaption>
+        <ol aria-label={name}>
+          {steps.map((step,j) => <li>{j > 0 && <Icon name="arrow"/>}<code>{step}</code></li>)}
+        </ol>
+        {label === 'Conditional' && <p>The graph treats a carbon nanotube fiber as a subtype of a fiber bundle (<code>cnt_fiber &lt;: fiber_bundle</code>).</p>}
+        <p>{detail}</p>
+      </figure>
+    )}
+  </section>
+  <section id="explorer">
+    <h2>Epistemic Firewall Explorer</h2>
+    <p>Trace <a href="/explorer">{pilot.chains} multi-paper chains</a>, inspect <a href="/explorer#ledger">{pilot.bricks} typed bricks</a> and compare the <a href="/explorer#gate">{pilot.discrepancies} surviving discrepancies</a>. Switch off the firewall to simulate how a blocked law would affect downstream work.</p>
+    <p>The example below illustrates the connection rules with a simple thermal expansion model.</p>
+  </section>
+  <section id="chain">
+    <h2>Can these laws connect?</h2>
+    <p>Consider a freely expanding specimen with constant expansion coefficient <code>α</code> and reference length <code>L₀</code>. Change one condition to see how the decision changes.</p>
+    <Composition/>
+  </section>
+  <section id="schema">
+    <h2>Typed-law JSON Schema · v2</h2>
+    <p>This public draft illustrates the v2 fields for one input and one output. It describes the record structure. Separate checks handle dimensions, interval ordering, physical meaning and review evidence. The SI vector uses the order <code>m, kg, s, A, K, mol, cd</code>.</p>
+    <p>Treat each equation as text for a restricted parser. Never evaluate it as executable code.</p>
+    <JsonLink path="/physical-law.schema.json" label="Download JSON Schema" />
+    <CodeBlock source={schema} language="json" name="physical-law.schema.json" />
+  </section>
+</Article>
+<style>
+  .fields { margin-top: 20px; font-size: .95rem; border-top: 1px solid var(--line) }
+  .fields div { display: grid; grid-template-columns: 27% 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line) }
+  dt { color: var(--ink); font-weight: 580 }
+  dd { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0 }
+  .chart, .path { padding: clamp(16px,3vw,26px); border: 1px solid var(--line); border-radius: 7px; background: var(--wash); margin-bottom: 24px }
+  .path { container-type: inline-size }
+  .chart ul, .path ol { padding: 0; list-style: none }
+  .chart li, .path li { padding: 0; margin: 0 }
+  .chart li + li { margin-top: 16px }
+  .bar-title, .path figcaption { display: flex; justify-content: space-between; align-items: baseline; font-size: .96rem; gap: 8px; flex-wrap: wrap }
+  .bar-title span { font: 500 .96rem var(--mono); color: var(--ink) }
+  .track { height: 7px; background: var(--line); margin-block: 4px }
+  .track div { background: var(--accent); height: 100% }
+  small { font-size: .84rem; color: var(--soft); display: block }
+  .path figcaption { justify-content: flex-start; gap: 4px 16px }
+  .path ol, .path li { display: flex; align-items: center; gap: 10px }
+  .path ol { margin: 19px 0; font-size: .88rem; justify-content: flex-start }
+  .path li + li { margin: 0 }
+  .path li code { background: var(--paper); padding: 5px 8px; text-align: center }
+  .path li { color: var(--accent); min-width: 0 }
+  .path p { font-size: .94rem }
+  .text-link { margin-top: 21px }
+  @container (max-width: 677px) {
+    .path ol,.path li { flex-direction: column; gap: 6px; max-width: 100% }
+    .path li :global(svg) { transform: rotate(90deg) }
+  }
+  @media(max-width:650px) {
+    .fields div { grid-template-columns: minmax(0,1fr); gap: 5px }
+  }
+</style>

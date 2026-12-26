@@ -1,0 +1,134 @@
+---
+import Programs from '../components/Programs.astro';
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import JsonLink from '../components/JsonLink.astro';
+import SkillsPack from '../components/SkillsPack.astro';
+import { betaRequest } from '../lib/site';
+import { pilot, mismatches } from '../lib/pilot';
+import { icon } from '../explorer/ui';
+import '../styles/explorer.css';
+
+const views = [
+  ['canvas', 'chain', 'Chain canvas', pilot.chains],
+  ['ledger', 'ledger', 'Corpus ledger', pilot.papers],
+  ['gate', 'filter', 'Contradiction gate', pilot.discrepancies],
+] as const;
+const { candidates } = pilot;
+---
+<Site title="Epistemic Firewall Explorer" description={`${pilot.scope}. Trace ${pilot.chains} chains and inspect ${pilot.bricks} laws and their review evidence.`}>
+  <div class="wrap explorer" id="explorer">
+    <div class="x-header">
+      <div>
+        <p class="eyebrow">{pilot.scope}</p>
+        <h1>Epistemic Firewall Explorer</h1>
+        <p class="jump"><a href="#programs">Audits by field</a> · <a href="/ledger#impact">Impact log</a> · <a href="/method#mcp">MCP setup</a></p>
+      </div>
+      <a class="button" href={betaRequest} title="Public GitHub issue. Share only your broad subfield and paper count.">Request Closed-Beta Audit <Icon name="external"/></a>
+    </div>
+
+    <nav class="x-tabs" aria-label="Explorer views">
+      {views.map(([key,symbol,label,count]) =>
+        <a id={key} href={'#'+key} data-view={key} aria-current={key==='canvas'?'page':undefined}>
+          <Fragment set:html={icon(symbol,20)}/><span>{label}</span><b>{count}</b>
+        </a>)}
+    </nav>
+    <div class="x-load" id="load-status" role="status">
+      <span>Loading {pilot.bricks} physical laws…</span>
+      <noscript>Interactive views require JavaScript. <a href="/firewall">Read the firewall analysis</a> or <a href="/firewall_public.json">open the public dataset</a>.</noscript>
+    </div>
+    <section data-panel="canvas" aria-label="Chain canvas" hidden>
+      <div class="x-tools">
+        <div class="x-segments" aria-label="Graph presets" role="group">
+          <button id="verified" data-preset="verified">Verified cascades</button>
+          <button id="multiscale" data-preset="multiscale">Multiscale chain</button>
+          <button id="graphene" data-preset="graphene">Graphene cluster</button>
+        </div>
+        <button id="browse-chains" class="x-input" aria-haspopup="dialog"><Fragment set:html={icon('search')}/><span>All chains ({pilot.chains})</span><Fragment set:html={icon('down',16)}/></button>
+      </div>
+      <div class="canvas-frame" id="canvas-frame">
+        <div class="canvas-header">
+          <div><h2 id="graph-title"></h2><p id="graph-desc"></p></div>
+          <div class="canvas-actions">
+            <button id="firewall-switch" role="switch" aria-label="Epistemic firewall" aria-checked="true">
+              Firewall <span id="switch-state">ON</span><i></i>
+            </button>
+            <div id="hop-nav" hidden>
+              <button id="hop-prev" aria-label="Previous hop" title="Previous hop"><Fragment set:html={icon('left')}/></button>
+              <button id="hop-next" aria-label="Next hop" title="Next hop"><Fragment set:html={icon('right')}/></button>
+            </div>
+          </div>
+        </div>
+        <div class="x-scroll" tabindex="0" role="region" aria-label="Composition graph. Scroll to pan, select laws or connections to inspect." id="graph-window">
+          <div id="graph-space"><div id="graph-stage"></div></div>
+        </div>
+        <div class="canvas-footer">
+          <div id="graph-status" aria-live="polite"></div>
+          <div class="x-zoom">
+            <button id="zoom-out" aria-label="Zoom out"><Fragment set:html={icon('minus')}/></button>
+            <button id="zoom-reset" title="Reset zoom and position"></button>
+            <button id="zoom-in" aria-label="Zoom in"><Icon name="plus"/></button>
+            <button id="zoom-fit" aria-label="Fit entire graph" title="Fit entire graph"><Fragment set:html={icon('fit')}/></button>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-guide">
+        <div id="x-legend"></div>
+        <p><span class="swipe">Swipe to pan. </span>Select a brick or wire to inspect it.</p>
+      </div>
+    </section>
+    <section data-panel="ledger" aria-label="Corpus ledger" hidden>
+      <div class="x-tools">
+        <div id="lane-filters" role="group" aria-label="Paper lanes"></div>
+        <label class="x-input"><Fragment set:html={icon('search')}/><input id="paper-search" aria-label="Search corpus" placeholder="Search papers or materials" type="search"/></label>
+      </div>
+      <p class="ledger-note">Lanes apply to papers. In the PDF-checked group, {pilot.handChecked} of {pilot.reviewedFindings} findings are individually hand-checked. Citation counts reflect the frozen pilot. Anonymized records omit years, citation counts and source wording, and round compared values.</p>
+      <div id="paper-table"></div>
+      <div class="x-pager" id="paper-pager"></div>
+    </section>
+    <section data-panel="gate" aria-label="Contradiction gate" hidden>
+      <div class="funnel">
+        <div class="x-line">
+          <h2>{candidates} candidate comparisons</h2>
+          <span>FormalGen v2 · Dependent types</span>
+        </div>
+        <div class="funnel-track" aria-hidden="true"><div style={{width:100*pilot.eliminated/candidates+'%'}}></div></div>
+        <div class="x-line"><strong>{pilot.eliminated} filtered out</strong><strong>{pilot.discrepancies} same-context discrepancies</strong></div>
+        <dl>{mismatches.map(m=><div><dt>{m.label}</dt><dd>{m.count}</dd></div>)}</dl>
+      </div>
+      <div class="x-tools">
+        <p>Each pair shares a zero baseline. A discrepancy alone cannot establish an error.</p>
+        <div class="gate-filters">
+          <select id="category" aria-label="Pair category"><option value="">All pair categories</option></select>
+          <select id="material" aria-label="Material"><option value="">All materials</option></select>
+        </div>
+      </div>
+      <div id="pair-list"></div>
+      <div class="x-pager" id="pair-pager"></div>
+    </section>
+
+    <div class="x-note">
+      <div>
+        <p><strong>{pilot.named} named · {pilot.anonymous} anonymized.</strong> A block pauses reuse. Machine flags await PDF checks. These counts cannot measure recall.</p>
+        <p><a href="/ledger#policy">Responsible disclosure</a> · <a href="/ledger#corrections">Dispute a flag</a> · <a href="/method#notices">Citation notices</a></p>
+        <p>Beta requests open a public GitHub issue. Never attach a manuscript.</p>
+      </div>
+      <JsonLink path="/firewall_public.json" label="Public JSON" />
+    </div>
+    <dialog id="chain-picker" aria-labelledby="picker-title">
+      <div class="x-line"><h2 id="picker-title">All chains</h2><button data-dismiss aria-label="Close chain list"><Icon name="close"/></button></div>
+      <p>{pilot.blockedChains} blocked · {pilot.conditionalChains} conditional · {pilot.chains} total</p>
+      <label class="x-input"><Fragment set:html={icon('search')}/><input autofocus type="search" id="chain-query" placeholder="Search by quantity, material, paper or ID" aria-label="Search chains"/></label>
+      <div id="chain-options"></div>
+    </dialog>
+    <dialog id="inspector" aria-label="Inspector">
+      <div class="inspector-top"><button id="inspect-back" hidden><Fragment set:html={icon('back')}/>Back</button><span class="label" id="inspect-kind"></span><button data-dismiss aria-label="Close inspector"><Icon name="close" size={22}/></button></div>
+      <div id="inspect-body" tabindex="-1"></div>
+    </dialog>
+  </div>
+  <Programs/>
+  <SkillsPack showInstall />
+  <script>
+    import '../explorer/app';
+  </script>
+</Site>

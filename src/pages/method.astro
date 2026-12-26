@@ -1,0 +1,92 @@
+---
+import Screening from '../components/Screening.astro';
+import Cases from '../components/Cases.astro';
+import {pilot} from '../lib/pilot';
+import Article from '../layouts/Article.astro';
+---
+<Article title="Method & evidence" label="Verification protocol"
+  description="CI4Sci asks whether a result follows from the manuscript’s own data, definitions and assumptions. Only a demonstrable contradiction can pass the Tier A gate."
+  contents={[['sweep','Weekly screening'],['mcp','Run via MCP'],[ 'validation','Preprint checks' ],['adjudication','PDF adjudication'],[ 'gate','Evidence standard' ],['notices','Citation notices'],['checks','Technical checks'],['cases','Case studies'],['review','Due process'],['calibration','Blind calibration']]}
+  next={['/ledger','Visit the audit ledger']}>
+  <Screening/>
+  <section id="validation">
+    <h2>Pre-submission calibration</h2>
+    <p><strong>{pilot.scope}.</strong> We audited arXiv preprints without consulting the final articles, recorded the discrepancies, then compared them with the journal PDFs reached through the DOIs.</p>
+    <p><strong>We found {pilot.preprintErrors} preprint errors across {pilot.revisedPapers} papers.</strong> The final versions resolved them. The export does not count all preprint-to-journal comparisons, so these examples cannot establish a detection rate.</p>
+    <ul>
+      <li><strong>Replace an extrapolation with a measurement.</strong> A draft extended a fitted relation outside its valid range. The journal article used a direct measurement instead.</li>
+      <li><strong>Restore a missing factor.</strong> A proof-stage correction restored a constant that one equation had dropped.</li>
+      <li><strong>Remove a reversed explanation.</strong> A draft attributed a change to the wrong direction of loading. The journal article omitted that attribution.</li>
+    </ul>
+    <p class="note">These version comparisons show where a pre-submission check anticipated a revision. The documents alone cannot tell us whether a referee, author or editor initiated it. We exclude resolved errors from the published findings.</p>
+  </section>
+  <section id="adjudication">
+    <h2>When the PDF changes the verdict</h2>
+    <p>For each of the {pilot.humanChecked} papers in the human-verified group, a reviewer checked the published PDF and tested the calculation independently with symbolic algebra in SymPy or a numerical solver. Agreement between models alone leaves a finding in the review queue.</p>
+    <p>Of {pilot.reviewedFindings} findings recorded for these {pilot.humanChecked} papers, {pilot.handChecked} carry an individual hand check. A paper can be blocked on one verified finding while another remains unconfirmed. Read each finding’s status in the <a href="/explorer#ledger">corpus ledger</a>.</p>
+    <h3>Rejected · An apparent fourfold mass error</h3>
+    <p>A model flagged a mass as four times too large. A reviewer tested the coordinate convention with a numerical solver. Using the coordinate plotted in the paper reproduced its published result and explained the factor. We withdrew the flag.</p>
+    <h3>Refined · A prediction described as exact</h3>
+    <p>A direct simulation let us compare a prediction with an independent numerical solution. We narrowed the finding to the numerical differences and the energy definition described in case I.</p>
+    <h3>Downgraded · A stated approximation</h3>
+    <p>A boundary approximation shifted a result by a few percent. The authors had explicitly disclosed the approximation. We moved it from Tier A to Tier B and assigned <code>ADMITTED_WITH_WARNINGS</code> so the limitation follows the law.</p>
+    <p><a href="/#beta">Request a free pre-submission audit</a> to test these distinctions on your own manuscript.</p>
+  </section>
+  <section id="gate">
+    <h2>What counts as evidence?</h2>
+    <p>A reviewer must be able to point to a specific passage, reproduce the calculation and explain why the discrepancy survives reasonable interpretations of the text.</p>
+    <h3>Eligible · Tier A only</h3>
+    <ul>
+      <li><strong>Arithmetic.</strong> The stated operation on the printed inputs cannot produce the reported result, even allowing for rounding.</li>
+      <li><strong>Dimensions.</strong> Terms that must have the same physical dimensions differ after accounting for conversions and the author’s unit conventions.</li>
+      <li><strong>Formulae.</strong> A derivation violates a stated identity, definition or boundary condition under its own assumptions.</li>
+      <li><strong>Statistical tests.</strong> The named test, statistic, degrees of freedom and tail convention imply a probability inconsistent with the one reported.</li>
+      <li><strong>Internal contradictions.</strong> Text, tables or figures give mutually incompatible values for the same quantity under the same conditions.</li>
+    </ul>
+    <h3>Outside the Tier A gate</h3>
+    <p>Tier B covers methodological or reproducibility limits, such as a missing simulation setting. The law carries a warning so a downstream user can weigh that limitation. Tier 3 covers disagreements about which theory or model to prefer.</p>
+    <p>Modelling preferences, omitted-variable critiques, theoretical disagreements and alternative explanations stay outside the ledger. A failed replication is a reason to investigate. It qualifies only if the discrepancy can be traced to a provable Tier A error.</p>
+  </section>
+  <section id="notices">
+    <h2>How to read a citation notice</h2>
+    <p>The offline scanner matches explicit identifiers against named pilot records. It skips anonymous records and reports matches only outside the admitted lane. With <code>--live-crossref</code>, it also queries Crossref and OpenAlex by DOI. A linked update alone establishes neither a scientific error nor a Tier A block.</p>
+    <p>Read the publisher’s notice and check how the manuscript uses the cited result. Use these priorities for manual review.</p>
+    <ul>
+      <li><strong>Critical.</strong> Check a retraction or expression of concern before relying on a result. An expression of concern signals an unresolved question.</li>
+      <li><strong>Review.</strong> For a substantive erratum or corrigendum, compare the corrected equation, data or conclusion with what the draft uses.</li>
+      <li><strong>Informational.</strong> An affiliation change, author order correction or typo with no scientific effect may require a bibliographic edit only.</li>
+    </ul>
+    <p>A generic “Author Correction” or “Publisher Correction” stays unclassified until someone reads it. The public graph has no notice subtype field. Its lanes describe composition decisions. A missing match or failed lookup cannot rule out an update.</p>
+  </section>
+  <section id="checks">
+    <h2>How a check works</h2>
+    <p>Stage 0 describes where CI4Sci sits in an AI-for-Science workflow, before autoformalization. For a private draft, the authors can review the results before submission. For published work, human reviewers adjudicate potential errors after two computation stages.</p>
+    <p>For a materials paper, start with the typeset LaTeX or PDF. Reconstruct the continuum equation from first principles, trace each unit conversion, apply the stated symmetries and compare claims against tables. These checks can work even when no spreadsheet or raw image files accompany a paper. Image duplication and spreadsheet forensics address different questions.</p>
+    <p>Simulation harnesses run calculations. Manuscript editors help present them clearly. CI4Sci checks whether the written equations and results agree under the stated assumptions. It cannot replace full DFT or MD simulations, replication from raw data or peer review. Automated flags can be false positives and require human confirmation. <a href="/ledger#corrections">Request a recheck</a>.</p>
+    <h3>Deterministic pre-screen</h3>
+    <p>The following steps describe the review protocol. The public skills guide an assistant through selected physics checks. The standalone command checks references only.</p>
+    <p>The deterministic pass compares SI dimensions and reconciles TEI XML table cells with printed totals. For null hypothesis significance testing (NHST), a <code>statcheck</code> pass recomputes probabilities where the test is identifiable.</p>
+    <p>For a conventional coefficient test against zero, compare the reported statistic with <code>t = β / SE</code>. Allow for rounding in both inputs. A transformed coefficient, another null value or a different test may explain an apparent mismatch.</p>
+    <p>GRIM tests whether a mean is possible given the sample size and scoring increments. DEBIT checks whether descriptive statistics for binary data are compatible. Skip a check when the necessary design information is missing.</p>
+    <h3>Stage 1 · Blinded recomputation</h3>
+    <p>Withhold the target result and any known correction. A model reconstructs the calculation. Run it in a disposable, resource-limited environment with no secrets or network access. Python’s <a href="https://docs.python.org/3/using/cmdline.html#cmdoption-I"><code>python3 -I</code></a> isolates interpreter settings and import paths. It still needs an operating-system sandbox for untrusted code.</p>
+    <h3>Stage 2 · Cross-model verification</h3>
+    <p>Record the prediction before revealing the target. An independent model from a different family then acts as defence counsel, looking first for a legitimate interpretation or a flaw in the extraction. Unresolved uncertainty keeps the candidate private.</p>
+  </section>
+  <Cases/>
+  <section id="review">
+    <h2>Before a public listing</h2>
+    <ol>
+      <li><strong>Check the journal PDF by hand.</strong> Verify the typeset equation, inputs, footnotes, tables, supplements and existing corrections. Reproduce the discrepancy and record <code>hand_checked = 1</code> only after this review. A preprint or parser output alone is insufficient.</li>
+      <li><strong>Sample for blind rechecks.</strong> A second reviewer redoes sampled checks without seeing the initial verdict. Include both flagged and cleared material. Reconcile conflicting readings before proceeding.</li>
+      <li><strong>Notify the authors privately.</strong> Share the exact location, calculation and proposed interpretation. Allow at least 30 days for a response unless the authors publish a correction or explicitly confirm public credit. Follow the <a href="/ledger#policy">disclosure policy</a>.</li>
+      <li><strong>Adjudicate and sign.</strong> Weigh replies and corrections, document the resolution and obtain human sign-off. Silence is never evidence. If a credible explanation remains, withhold the entry.</li>
+    </ol>
+    <p class="note">A lab’s pre-submission report stays separate from the public ledger. No automated check can publish an entry.</p>
+  </section>
+  <section id="calibration">
+    <h2>Blind calibration</h2>
+    <p>A published correction supplies a known reference answer. Freeze the original inputs, hide the erratum and log a prediction before comparing it with the authors’ correction. Familiarity with public literature can still compromise blinding.</p>
+    <p>The pilot rediscovered issues in the <a href="/ledger#meyer-2012">graphene displacement</a> and <a href="/ledger#liu-2013">carbyne elasticity</a> benchmarks. Two known corrections cannot estimate sensitivity, specificity or the prevalence of errors in a field.</p>
+  </section>
+</Article>

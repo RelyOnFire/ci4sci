@@ -1,0 +1,15 @@
+{
+  "name": "ci4sci",
+  "description": "First-principles symbolic physics verification and upstream citation firewall for scientific manuscripts.",
+  "owner": {
+    "name": "CI4Sci"
+  },
+  "plugins": [
+    {
+      "name": "ci4sci",
+      "source": "./science",
+      "description": "Sandboxed SymPy physics auditing (Tier-A/Tier-B), upstream citation firewall (Crossref + OpenAlex + CI4Sci), and FormalGen v2 dependent-typed law extraction.",
+      "license": "MIT"
+    }
+  ]
+}

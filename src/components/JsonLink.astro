@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+interface Props { path: string; label: string }
+const {path, label} = Astro.props;
+---
+<div class="json-link">
+  <a class="text-link" href={path} download><Icon name="download" size={16}/>{label}</a>
+  <button type="button" data-copy aria-label={'Copy URL for '+label}>
+    <Icon name="copy" size={15}/><span role="status">Copy URL</span>
+  </button>
+  <input hidden readonly aria-label={label+' URL'} value={new URL(path, Astro.site).href} />
+</div>
+<style>
+  .json-link { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; min-width:0 }
+  a, button { font:550 .9rem/1.5 var(--sans); min-height:40px }
+  button { display:none; color:var(--accent); align-items:center; gap:7px }
+  :global(.js) button { display:flex }
+  button:hover { text-decoration:underline }
+  input { flex-basis:100%; min-width:0; color:var(--ink); background:var(--paper); border:1px solid var(--edge); padding:8px; font:500 .85rem var(--mono) }
+</style>

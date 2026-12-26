@@ -1,0 +1,36 @@
+---
+import { Code } from 'astro:components';
+import Icon from './Icon.astro';
+interface Props { source: string; language?: 'json'|'yaml'|'bash'; name?: string; copyLabel?: string }
+const {source, language='yaml', name='.github/workflows/ci4sci.yml', copyLabel=name}=Astro.props;
+---
+<figure class="snippet" class:list={{terminal:language==='bash'}}>
+  <figcaption>
+    <span><Icon name="code" size={17}/>{name}</span>
+    <button data-copy type="button" aria-label={'Copy '+copyLabel}><Icon name="copy" size={15}/><span role="status">Copy</span></button>
+  </figcaption>
+  <Code code={source.trimEnd()} lang={language} theme="github-dark" tabindex="0" aria-label={name} />
+</figure>
+<style>
+  .snippet { border-radius: 9px; overflow: hidden; background: #162036; min-width: 0; border: 1px solid #2a3851; color: #e2eafa }
+  figcaption, figcaption > span, button { display: flex; align-items: center; gap: 9px }
+  figcaption { justify-content: space-between; padding: 9px 18px; font: 500 .78rem/1.45 var(--mono); border-bottom: 1px solid #344057; background: #1c2841; flex-wrap: wrap }
+  figcaption > span { overflow-wrap: anywhere }
+  button { font: 500 .78rem/1.3 var(--sans); border-radius: 4px; padding: 7px; display: none }
+  :global(.js) button { display: flex }
+  button:hover { background-color: #344057 }
+  .snippet :global(pre) { background: transparent !important; padding: 21px 24px; overflow: auto; line-height: 1.62; max-height: 38rem; font-size: .865rem; tab-size: 2 }
+  .snippet :global(:focus-visible) { outline-color: white; outline-offset: -3px }
+  .snippet :global(pre code) { font-size: inherit; font-family: var(--mono) }
+  .terminal :global(pre) { white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px 18px 14px 32px; line-height: 1.75 }
+  .terminal :global(.line) { position: relative }
+  .terminal :global(.line::before) { content: '$'; position: absolute; left: -1.35em; color: #b6c4df }
+  .snippet :global(.line span[style*="#6A737D"]) { color: #b6c4df !important }
+  .terminal figcaption { padding-block: 6px }
+  @media(max-width:540px) {
+    figcaption { padding: 9px; font-size: .69rem; gap: 2px }
+    figcaption > span { gap: 5px }
+    .snippet :global(pre) { font-size: .77rem; padding: 16px }
+    .terminal :global(pre) { padding: 14px 12px 14px 28px }
+  }
+</style>

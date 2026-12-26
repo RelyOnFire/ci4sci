@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import {decisions, pilot} from '../lib/pilot';
+const metrics = [
+  [pilot.papers, 'Papers audited'],
+  [pilot.bricks, 'Physical-law bricks'],
+  [pilot.eliminated, 'Comparisons excluded', pilot.candidates],
+  [pilot.blockedChains, 'Chains blocked', pilot.chains],
+];
+---
+<section id="pilot" class="wrap" aria-labelledby="pilot-title">
+  <p class="scope">{pilot.scope}</p>
+  <dl class="metrics">
+    {metrics.map(([count, label, total]) => <div><dt>{label}</dt><dd>{count}{total && <small> of {total}</small>}</dd></div>)}
+  </dl>
+  <div class="report">
+    <div class="intro">
+      <p class="eyebrow">Materials science · Admission rules</p>
+      <h2 id="pilot-title">Three lanes for physical laws</h2>
+      <p>Our <code>cond-mat.mtrl-sci</code> corpus covers graphene, carbon nanotubes, h-BN, borophene, carbyne, fiber bundles and 2D fracture mechanics. All {pilot.papers} papers went through blinded recomputation (Stage 1) and independent cross-model verification (Stage 2).</p>
+      <p>Each physical law becomes a “brick” in the knowledge graph. It carries units, validity conditions and the review decision. The {pilot.bricks} bricks use the FormalGen {pilot.version} schema. These counts describe this corpus only. They cannot establish recall or an error rate for the field.</p>
+      <a class="text-link" href="/explorer">Open the Firewall Explorer <Icon name="arrow"/></a>
+    </div>
+    <div class="results">
+      <table>
+        <caption>Composition decisions by paper and physical law</caption>
+        <thead><tr><th scope="col">Lane and evidence</th><th scope="col">Papers</th><th scope="col">Bricks</th></tr></thead>
+        <tbody>
+          {decisions.map(d => (
+            <tr>
+              <th scope="row">
+                <span class="lane">{d.lane.split('_').map((part,i) => <>{i > 0 && <>_<wbr/></>}{part}</>)}</span>
+                <strong>{d.review}</strong>
+                <span class="detail">{d.detail}</span>
+              </th>
+              <td>{d.papers}</td><td>{d.bricks}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>{pilot.papers}</td><td>{pilot.bricks}</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+  <div class="disclosure">
+    <div>
+      <h3>Responsible disclosure</h3>
+      <p>Of the {pilot.humanChecked} papers with human-verified Tier A errors, {pilot.benchmarks} have published corrections. The other {pilot.unpublishedFindings} remain unnamed pending private author notification. Authors have at least 30 days to respond before any public listing.</p>
+      <p>The Explorer names {pilot.named} papers and masks {pilot.anonymous}. A block pauses reuse. Only a separate, signed human decision can release a new finding.</p>
+    </div>
+    <div class="links">
+      <a href="/ledger#policy" class="text-link">Policy and benchmarks <Icon name="arrow"/></a>
+      <a href="/ledger#corrections" class="text-link">Dispute a flag <Icon name="arrow"/></a>
+      <a href="/method#cases" class="text-link">Anonymized case studies <Icon name="arrow"/></a>
+    </div>
+  </div>
+</section>
+<style>
+  #pilot { padding-bottom: clamp(44px,5vw,72px); scroll-margin-top: 20px }
+  .scope { font-size: .9rem; color: var(--soft); margin-bottom: 12px }
+  .metrics { display: grid; grid-template-columns: repeat(4,1fr); border-block: 1px solid var(--line); padding-block: 26px }
+  .metrics div { display: flex; flex-direction: column; gap: 7px; padding: 3px 12px 3px 12%; border-left: 1px solid var(--line) }
+  .metrics dd { white-space: nowrap; font-variant-numeric: lining-nums }
+  dd small { font: 500 .9rem var(--sans); letter-spacing: normal; color: var(--soft) }
+  .metrics div:first-child { padding-left: 0; border: 0 }
+  dt { font-size: clamp(.85rem,1.14vw,.97rem); font-weight: 500; color: var(--body); line-height: 1.45 }
+  dd { order: -1; font: 520 clamp(2.6rem,4vw,3.55rem)/1.02 var(--serif); color: var(--accent); letter-spacing: -.04em }
+  .report { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0,1.17fr); gap: 7%; padding-block: clamp(42px,5vw,76px) 36px }
+  .intro p:not(.eyebrow) { margin-top: 18px; line-height: 1.76 }
+  .intro .text-link { margin-top: 24px }
+  table { border-collapse: collapse; width: 100%; color: var(--ink); font-size: .925rem; line-height: 1.4 }
+  caption { text-align: left; padding-bottom: 15px; color: var(--soft); font-size: .84rem }
+  tr { border-bottom: 1px solid var(--line) }
+  th,td { text-align: right; vertical-align: top; padding: 14px 12px }
+  th { font-weight: 540 }
+  th:first-child { text-align: left }
+  td { font: 500 1.08rem/1.35 var(--mono) }
+  thead { background: var(--wash); border-top: 2px solid var(--ink) }
+  thead th { padding-block: 10px; font-size: .83rem }
+  .lane { font: 500 .755rem/1.4 var(--mono); color: var(--accent); display: block; margin-bottom: 4px }
+  .detail { display: block; margin-top: 4px; font-size: .855rem; color: var(--soft); line-height: 1.55; font-weight: 400 }
+  tfoot tr { border-top: 1px solid var(--ink); border-bottom: 0; background: var(--wash) }
+  .disclosure { display: flex; align-items: center; gap: 6%; border-left: 3px solid var(--accent); padding: 25px 3%; background: var(--wash); font-size: .94rem }
+  .disclosure p { margin-top: 8px; max-width: 82ch }
+  .links { flex: none; display: grid; gap: 10px; margin-left: auto }
+  @media(max-width: 900px) {
+    .report { grid-template-columns: minmax(0,1fr); gap: 32px }
+    .disclosure { display: block; padding: 22px }
+    .links { margin-top: 17px }
+  }
+  @media(max-width: 670px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); row-gap: 22px }
+    .metrics div:nth-child(odd) { border: 0; padding-left: 0 }
+    .metrics div { padding: 0 0 0 12% }
+    dt { max-width: 15ch }
+    th,td { padding-inline: 5px }
+    thead th { font-size: .78rem }
+    tbody th { overflow-wrap: anywhere }
+    td { font-size: 1rem }
+    .lane { font-size: .68rem }
+    .disclosure { padding: 18px 15px }
+    .text-link { font-size: .86rem }
+  }
+</style>

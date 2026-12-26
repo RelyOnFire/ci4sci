@@ -1,0 +1,69 @@
+---
+import ImpactLog from '../components/ImpactLog.astro';
+import {render} from 'astro:content';
+import Article from '../layouts/Article.astro';
+import Icon from '../components/Icon.astro';
+import {publishedEntries} from '../lib/ledger';
+import {correctionRequest} from '../lib/site';
+import {pilot} from '../lib/pilot';
+const records = await Promise.all((await publishedEntries()).map(async entry => ({
+  ...entry, ...(await render(entry)),
+})));
+records.sort((a,b) => a.data.paper_id.localeCompare(b.data.paper_id));
+const description = 'Read anonymized author confirmations, checks closed by comparing versions, and the historical corrections used to calibrate the materials pilot.';
+---
+<Article title="Verified Audit Ledger" label="Open-source preview · In development"
+  {description}
+  contents={[['policy','Responsible disclosure'],['impact','Confirmed impact log'],['corrections','Dispute a flag'],['records','Public benchmarks'],['liu-2013','Carbyne'],['meyer-2012','Graphene'],['updates','RSS updates']]}
+  next={['/method#review','Read the due-process protocol']}>
+  <section id="policy">
+    <h2>Responsible disclosure policy</h2>
+    <p class="note"><strong>Quarantine controls reuse.</strong> It does not authorize publication. The frozen pilot includes {pilot.humanChecked} papers with human-verified Tier A findings. Of these, {pilot.unpublishedFindings} remain unnamed pending private author notification. A further {pilot.awaitingReview} machine-flagged papers await human checks against the published PDFs.</p>
+    <ol>
+      <li><strong>Reproduce the evidence.</strong> Verify each Tier A calculation against the published journal PDF, check existing corrections and sample cases for blind rechecks.</li>
+      <li><strong>Contact authors privately.</strong> Share the derivation and invite a response. The standard review window is at least 30 days. Earlier naming requires a published correction or explicit author confirmation for public credit. Silence establishes nothing.</li>
+      <li><strong>Adjudicate before naming.</strong> Review replies, corrections and competing readings. Expiry of the window never triggers automatic release. Only a signed human decision can release a resolved Tier A finding. Tier B caveats stay outside the ledger.</li>
+    </ol>
+    <p>While print checks or private notifications are pending, new programs report only field totals and broad kinds of checks. We describe <a href="/method#cases">nine anonymized case studies</a> without naming the affected papers. We exclude resolved preprint issues and rejected model flags from published error counts.</p>
+  </section>
+  <ImpactLog/>
+  <section id="corrections">
+    <h2>Dispute a flag or request a correction</h2>
+    <p>Authors and readers can request a recheck. Identify the public case label, law number or page section. Explain which assumption, unit or step changes the result. A synthetic example is enough.</p>
+    <p><strong>GitHub issues are public.</strong> Leave out names, paper identifiers, attachments and unpublished evidence. For confidential material, reply privately to an existing author notification or wait for a private channel.</p>
+    <p><a class="text-link" href={correctionRequest}>Report a false positive on GitHub <Icon name="external"/></a></p>
+  </section>
+  <section id="records">
+    <h2>Public calibration benchmarks</h2>
+    <p><strong>{pilot.scope}.</strong> The Explorer identifies {pilot.named} papers and anonymizes {pilot.anonymous}. This pilot section names only the {pilot.benchmarks} historical corrections. They provide calibration examples and cannot measure recall.</p>
+    <p>The team withheld the published corrections until it recorded each reconstruction. The comparison below separates what CI4Sci calculated from what the journals published. Citation counts reflect the pilot snapshot. They do not measure how many papers relied on a particular calculation.</p>
+    {records.map(({id,data,Content}) =>
+      <div id={id} class="record">
+        <p class="label">{data.status === 'calibration' ? 'Historical calibration' : 'Adjudicated entry'}</p>
+        <h2>{data.paper_id}</h2>
+        <dl>
+          <div><dt>Discipline</dt><dd>{data.discipline}</dd></div>
+          <div><dt>{data.status === 'calibration' ? 'Citation checked' : 'Verified'}</dt><dd><time datetime={data.verified_date}>{data.verified_date}</time></dd></div>
+          {data.erratum_doi && <div><dt>Correction DOI</dt><dd><a href={'https://doi.org/'+data.erratum_doi}>{data.erratum_doi}</a></dd></div>}
+        </dl>
+        <p>{data.summary}</p>
+        <h3>Fingerprint rule</h3><p>{data.fingerprint_rule}</p>
+        <Content/>
+      </div>
+    )}
+  </section>
+  <section id="updates">
+    <h2>Follow the ledger</h2>
+    <p>The feed covers historical calibration records. The impact log is maintained separately.</p>
+    <a class="text-link" href="/rss.xml"><Icon name="rss" size={17}/>Audit ledger RSS</a>
+  </section>
+</Article>
+<style>
+  .record { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 38px }
+  .record h2 { font-size: clamp(1.62rem,2.4vw,2rem); line-height: 1.24 }
+  .record .label { background: var(--tint); padding: 5px 10px; border-radius: 4px; margin-bottom: 18px }
+  dl { display: flex; flex-wrap: wrap; border-block: 1px solid var(--line); gap: 16px 42px; padding-block: 16px; margin-block: 24px 28px }
+  dt { color: var(--soft); font-size: .81rem; margin-bottom: 3px }
+  dd { font: 500 .855rem/1.55 var(--mono); color: var(--ink) }
+  .text-link { margin-top: 15px }
+</style>

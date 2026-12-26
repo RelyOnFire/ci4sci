@@ -1,0 +1,150 @@
+---
+import Programs from '../components/Programs.astro';
+import Site from '../layouts/Site.astro';
+import Pilot from '../components/Pilot.astro';
+import { pilot } from '../lib/pilot';
+import { betaRequest, installCommands } from '../lib/site';
+import Stack from '../components/Stack.astro';
+import Icon from '../components/Icon.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import SkillsPack from '../components/SkillsPack.astro';
+import { latex } from '../lib/workflows';
+import plot from '../surface.svg?url';
+---
+<Site description={`Recheck equations and units with SymPy, scan citations offline and inspect ${pilot.bricks} physical laws from a frozen ${pilot.papers}-paper materials pilot.`}>
+  <section class="wrap hero" aria-labelledby="headline">
+    <div class="copy">
+      <p class="eyebrow">Continuous integration for science</p>
+      <h1 id="headline">Check the physics<br/>before you <em>submit.</em></h1>
+      <p class="lead">Check equations, units and tables for inconsistencies. Two models cross-check the derivation. Reviewers use SymPy or a numerical solver and check the published PDF before contacting authors.</p>
+      <CodeBlock source={installCommands} language="bash" name="Install in Claude Code" copyLabel="Claude Code install commands" />
+      <p class="privacy">The <a href="#skills">standalone citation scanner</a> runs offline with no manuscript uploads. Claude Code may send draft text to your model provider.</p>
+      <div class="actions">
+        <a class="button primary" href="/explorer">Explore {pilot.papers} papers <Icon name="arrow"/></a>
+        <a class="button" href="#programs">Audits by field</a>
+        <a class="text-link" href="/method#mcp">MCP setup <Icon name="arrow" size={16}/></a>
+      </div>
+    </div>
+    <div class="plate">
+      <img src={plot} alt="" width="620" height="456" fetchpriority="high" />
+    </div>
+  </section>
+  <Programs/>
+  <Pilot/>
+  <section class="section tinted" id="calibration" aria-labelledby="calibration-title">
+    <div class="wrap split bridge">
+      <div>
+        <p class="eyebrow">Pre-submission calibration</p>
+        <h2 id="calibration-title">What changed between draft and publication?</h2>
+        <p>We checked derivations and unit conversions in preprints, then compared them with the published versions. A revision alone cannot tell us who prompted the change.</p>
+      </div>
+      <div>
+        <h3>What the audit caught</h3>
+        <p>We found <strong>{pilot.preprintErrors} errors across {pilot.revisedPapers} arXiv preprints</strong> before looking at the journal versions. The published PDFs resolved these discrepancies. In one paper, a direct measurement replaced an extrapolation.</p>
+        <h3>What the model got wrong</h3>
+        <p>A model flagged a mass as four times too large. Recomputing the result in the coordinate plotted in the paper reproduced its published value. We rejected the flag.</p>
+        <a class="text-link" href="/method#validation">See how we checked the results <Icon name="arrow"/></a>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="firewall-title">
+    <div class="wrap split bridge">
+      <div>
+        <p class="eyebrow">Stage 0 · Epistemic firewall</p>
+        <h2 id="firewall-title">One missing factor can travel through many proofs</h2>
+        <p>FormalGen uses Lean to verify deductions from formal premises. If the source equation drops <span class="math">(1 − ν)</span> or misses a <span class="math">10<sup>6</sup></span> conversion, every proof that depends on it can inherit the error.</p>
+      </div>
+      <div>
+        <h3>Check the source before autoformalization</h3>
+        <p>CI4Sci reconstructs the physics before a law enters a formal derivation. Its three-lane graph carries warnings forward and stops every chain that depends on a blocked law.</p>
+        <p>Checking physical context excluded <strong>{pilot.eliminated} of {pilot.candidates} candidate comparisons</strong> and left <strong>{pilot.discrepancies} discrepancies</strong> under matching conditions. The firewall blocked {pilot.blockedChains} of {pilot.chains} multi-paper chains, including {pilot.verifiedCascades} three-hop chains checked by hand. {pilot.conditionalChains === 1 ? 'One chain carries Tier B caveats.' : pilot.conditionalChains + ' chains carry Tier B caveats.'}</p>
+        <a class="text-link" href="/explorer">Explore the composition graph <Icon name="arrow"/></a>
+      </div>
+    </div>
+  </section>
+  <Stack/>
+  <section class="section" id="beta" aria-labelledby="beta-title">
+    <div class="wrap split bridge">
+      <div>
+        <p class="eyebrow">Closed beta · Free audit</p>
+        <h2 id="beta-title">Request a free <span class="keep">pre-submission</span> audit</h2>
+        <p>We invite condensed-matter physicists, computational mechanicians and materials scientists to try a confidential audit of <strong>one LaTeX draft or 2–5 key papers</strong> from their subfield.</p>
+        <p>Tell us where you would draw the line between a Tier A error and a Tier B caveat, and which physical conditions our types should capture.</p>
+      </div>
+      <div>
+        <h3>Request a place on GitHub</h3>
+        <p><strong>GitHub requests are public.</strong> Share only your broad subfield and paper count. Leave out names, contact details, titles, links, identifiers and findings.</p>
+        <a class="button primary" href={betaRequest}>Request a beta audit <Icon name="external"/></a>
+        <p class="privacy">Never attach a manuscript to an issue. Wait for a private transfer channel before sharing any files. Beta reports stay outside the public ledger.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section tinted">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Proposed GitHub Action</p>
+        <h2>Workflow preview</h2>
+        <p>This example sketches a manuscript check on pull requests. The Action is not published and the example will not run.</p>
+        <p>For a working local check, use the <a href="#skills">citation scanner</a>.</p>
+        <a class="text-link" href="/action">See both workflow examples <Icon name="arrow"/></a>
+      </div>
+      <CodeBlock source={latex} />
+    </div>
+  </section>
+  <SkillsPack />
+</Site>
+<style>
+  .hero { display: grid; grid-template-columns: 54% 46%; align-items: center; padding-block: clamp(58px,5.1vw,83px) clamp(48px,4.4vw,70px) }
+  .copy { z-index: 1; min-width: 0; width: 100% }
+  .copy :global(.snippet), .copy .privacy { max-width: min(100%, 33rem) }
+  .copy .privacy { color: var(--soft); font-size: .9rem; line-height: 1.5; margin: 12px 0 20px }
+  .hero .eyebrow { margin-bottom: 24px }
+  .hero h1 { font-size: min(5.04vw,4.29rem); letter-spacing: -.046em; line-height: 1.045; font-weight: 525; text-wrap: initial }
+  .hero em { color: var(--accent); font-weight: 500; letter-spacing: -.035em }
+  .lead { max-width: 535px; width: 92%; margin: 21px 0 18px; font-size: clamp(1.04rem,1.32vw,1.16rem); line-height: 1.66; letter-spacing: -.015em; text-wrap: pretty }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap }
+  .actions .text-link { padding-inline:0; align-self:center }
+  .plate { margin: -5% -5% -5% -1.5% }
+  .plate img { width: 100%; height: auto }
+  :global([data-theme=dark]) .plate img { filter: invert(1) hue-rotate(180deg) saturate(.95); mix-blend-mode: screen }
+  .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0,1.15fr); gap: 9%; align-items: center }
+  .split p:not(.eyebrow) { margin-top: 20px; line-height: 1.76 }
+  .split .text-link { margin-top: 24px }
+  .bridge { align-items: start }
+  .bridge > div > p:first-child { margin-top: 0 }
+  .bridge h3 + p:not(.eyebrow) { margin-top: 9px }
+  .bridge p + h3 { margin-top: 24px }
+  .bridge .button { margin-top: 24px }
+  .bridge .privacy { font-size: .865rem; color: var(--soft); margin-top: 13px }
+  .bridge .eyebrow { line-height: 1.6 }
+  .bridge h2 { max-width: 22ch }
+  .keep { white-space: nowrap }
+  @media(max-width:960px) {
+    .hero { grid-template-columns: 56% 44% }
+    .plate { margin-left: -5% }
+    .actions { gap: 10px }
+    .actions a { font-size: .845rem; padding-inline: 14px }
+    .split { gap: 5% }
+  }
+  @media(max-width:770px) {
+    .hero { display: flex; flex-direction: column; padding: 36px 0 34px; align-items: start; gap: 34px }
+    .hero h1 { font-size: clamp(2.4rem,8.85vw,4.5rem) }
+    .lead { width: 100%; max-width: 52ch; margin-block: 17px 16px }
+    .plate { width: min(100%,520px); margin: 0 auto }
+    .split { grid-template-columns: minmax(0,1fr); gap: 29px }
+  }
+  @media(max-width:520px) {
+    .hero h1 { font-size: 11.3vw; line-height: 1.01 }
+    .actions a { padding-inline: 12px; font-size: .8125rem; gap: 7px }
+    .hero .eyebrow { margin-bottom: 20px }
+  }
+  @media(max-width:364px) {
+    .hero .eyebrow { letter-spacing: .04em; font-size: .64rem }
+    .actions a { width: 100% }
+  }
+  @media(max-width:390px) {
+    .actions { gap: 8px }
+    .actions a { font-size: .775rem; padding-inline: 10px }
+    .actions a :global(svg) { width: 15px }
+  }
+</style>
