@@ -40,6 +40,7 @@ const benchmarks = reviewed.filter(p => !p.anonymized && p.erratum_doi).length;
 const pairs = (category: string) => data.contradictions.filter(pair => pair.pair_category === category).length;
 export const pilot = {
   papers: summary.total_papers,
+  crossChecked: 47, // The other 3 papers had no moderate or major flags. Update with the audit records.
   bricks: summary.v2_bricks,
   humanChecked: papers.quarantined_hand_checked,
   awaitingReview: papers.quarantined_machine_verified,

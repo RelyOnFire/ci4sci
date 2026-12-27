@@ -29,7 +29,7 @@ test('both exports match the reviewed frozen snapshot, including nested free tex
   assert.ok(raw===read('science/explorer/firewall_public.json'),'Public scanner and Explorer datasets diverged');
   // Change only after disclosure review. Never dump a mismatched corpus into a build log.
   assert.equal(createHash('sha256').update(raw.replaceAll('\r\n','\n')).digest('hex'),
-    '234736b504366b483f3bdf15938adf9bccd956cc70ba87e38c70e56420eeaeaa');
+    '224255cd3e13ea24febb3a7dce955b198272d9e9b88f2422f37e105bf7cdc6d1');
   for (const p of papers.filter(p=>p.anonymized)) {
     assert.ok(/^(case_study_[a-z]|(warn|queued)_\d+)$/.test(p.key));
     assert.ok(!/https?:|\b10\.\d{4,9}\/|\b\d{4}\.\d{4,5}\b/i.test(JSON.stringify(p)));

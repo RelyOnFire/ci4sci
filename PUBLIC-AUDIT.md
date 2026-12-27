@@ -4,6 +4,8 @@
 
 > **Update, 27 December 2026.** One pilot finding on the named carbyne paper was already resolved in the journal version and is no longer listed. The pilot now records seven resolved preprint errors across five papers. Lanes, laws, chains and comparisons are unchanged. In the field audits, one finding was lowered to minor, and minor findings no longer count, which leaves 39 Tier A findings in 18 papers.
 
+> **Second update, 27 December 2026.** The pilot page said that all 50 papers had cross-model verification. 18 had been checked only by the model that audited them, and 3 had no moderate or major flags. A model from a different family has now checked the 18. Four findings were dropped, one was lowered to Tier B and seven others are now recorded as partly confirmed. Lane counts are now 10 papers with 72 laws under Tier B and 16 papers with 121 laws awaiting a PDF check. Of 76 chains, 74 are blocked and 2 are conditional. The three field audits are unaffected.
+
 Scope is the public repository as it stood on 20 December 2026 (that commit is no longer available), its static output and the deployed site. The review covers the public records as presented. It does not independently adjudicate the underlying papers. No upstream working files were used.
 
 ## Findings before edits

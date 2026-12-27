@@ -10,16 +10,19 @@ const text = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g,' ');
 test('the 50-paper audit reconciles three lanes and two levels of blocked evidence', () => {
   const overview = read('index.html');
   assert.deepEqual(decisions.map(d => [d.lane,d.papers,d.bricks]), [
-    ['ADMITTED',10,77], ['ADMITTED_WITH_WARNINGS',8,58], ['BLOCKED',14,106], ['BLOCKED',18,135],
+    ['ADMITTED',10,77], ['ADMITTED_WITH_WARNINGS',10,72], ['BLOCKED',14,106], ['BLOCKED',16,121],
   ]);
-  assert.deepEqual([pilot.papers,pilot.bricks,pilot.humanChecked,pilot.awaitingReview], [50,376,14,18]);
+  assert.deepEqual([pilot.papers,pilot.bricks,pilot.humanChecked,pilot.awaitingReview], [50,376,14,16]);
   assert.deepEqual([pilot.benchmarks,pilot.unpublishedFindings], [2,12]);
   const rows = [...overview.matchAll(/<td[^>]*>(\d+)<\/td>/g)].map(m=>Number(m[1]));
-  assert.deepEqual(rows,[10,77,8,58,14,106,18,135,50,376]);
+  assert.deepEqual(rows,[10,77,10,72,14,106,16,121,50,376]);
   assert.match(text(overview),/12 remain unnamed/);
-  assert.equal(partial,2);
-  assert.match(text(overview),/including partial confirmations for 2 of the 18 papers/);
+  assert.equal(partial,3);
+  assert.match(text(overview),/including partial confirmations for 3 of the 16 papers/);
   assert.match(text(read('firewall.html')),/cross-model findings awaiting PDF checks, including partial confirmations/);
+  assert.equal(pilot.crossChecked,47);
+  assert.match(text(overview),/checked the 47 papers with moderate or major flags.*The other 3 had only minor ones/);
+  assert.match(text(overview),/18 had been checked only by the model that audited them/);
   assert.match(text(overview),/25 discrepancies/);
   assert.doesNotMatch(text(overview),/1,988|244 bricks|114 papers|Two-hop chains blocked/);
 });
@@ -27,13 +30,13 @@ test('the 50-paper audit reconciles three lanes and two levels of blocked eviden
 test('context comparisons and multi-paper paths reflect the expanded corpus', () => {
   assert.deepEqual(mismatches.map(m=>m.count),[47,47,14,3,1]);
   assert.deepEqual([pilot.eliminated,pilot.discrepancies,pilot.admittedVsBlocked,pilot.warnVsWarn],[112,25,2,2]);
-  assert.deepEqual([pilot.blockedChains,pilot.verifiedCascades,pilot.conditionalChains],[75,6,1]);
+  assert.deepEqual([pilot.blockedChains,pilot.verifiedCascades,pilot.conditionalChains],[74,6,2]);
   assert.equal(pilot.candidates,137);
   const graph = read('firewall.html');
   const copy = text(graph);
-  assert.match(copy,/75 of 76 candidate chains/);
+  assert.match(copy,/74 of 76 candidate chains/);
   assert.match(copy,/2 pairs.*admitted_vs_blocked.*2 pairs.*warn_vs_warn/);
-  assert.match(copy,/6 blocked three-hop chains.*1 conditionally admissible chain/);
+  assert.match(copy,/6 blocked three-hop chains.*2 conditionally admissible chains/);
   const paths = [...graph.matchAll(/<figure class="path"[^>]*>(.*?)<\/ol>/gs)]
     .map(([,html]) => [...html.matchAll(/<code[^>]*>(\w+)<\/code>/g)].map(m=>m[1]));
   const shared = ['electron_dose','vacancy_density','youngs_modulus_2d'];
@@ -64,7 +67,7 @@ test('only two historic calibrations appear in the ledger and feed', () => {
     ['liu-2013','meyer-2012']);
   for (const id of ['10.1103/PhysRevLett.110.239902','10.1021/acsnano.7b02463'])
     assert.ok(ledger.includes('https://doi.org/'+id));
-  assert.match(text(ledger),/14 papers.*12 remain unnamed.*18 machine-flagged.*at least 30 days/);
+  assert.match(text(ledger),/14 papers.*12 remain unnamed.*16 machine-flagged.*at least 30 days/);
   assert.doesNotMatch(rss,/Case study|Adjudicated entry/);
 });
 

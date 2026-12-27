@@ -7,19 +7,19 @@
     "v2_bricks": 376,
     "lane_papers": {
       "clean_audited": 10,
-      "admitted_with_warnings": 8,
+      "admitted_with_warnings": 10,
       "quarantined_hand_checked": 14,
-      "quarantined_machine_verified": 18
+      "quarantined_machine_verified": 16
     },
     "lane_bricks": {
       "clean_audited": 77,
-      "admitted_with_warnings": 58,
+      "admitted_with_warnings": 72,
       "quarantined_hand_checked": 106,
-      "quarantined_machine_verified": 135
+      "quarantined_machine_verified": 121
     },
     "clean_chains": 0,
-    "warn_chains": 1,
-    "blocked_chains": 75,
+    "warn_chains": 2,
+    "blocked_chains": 74,
     "pdf_verified_3hop_chains": 6,
     "contradictions": 25,
     "filtered_false_positives": {
@@ -4493,21 +4493,10 @@
           "corrected": ""
         },
         {
-          "id": 33,
-          "severity": "moderate",
-          "tier": "A",
-          "verdict": "CONFIRMED",
-          "hand_checked": true,
-          "outcome": "hand_confirmed_tier_a",
-          "statement": "Text, tables, figures or equations contradict each other",
-          "claimed": "",
-          "corrected": ""
-        },
-        {
           "id": 34,
           "severity": "moderate",
           "tier": "A",
-          "verdict": "CONFIRMED",
+          "verdict": "PARTLY",
           "hand_checked": true,
           "outcome": "hand_confirmed_tier_a",
           "statement": "Text, tables, figures or equations contradict each other",
@@ -7888,7 +7877,7 @@
           "id": 6,
           "severity": "major",
           "tier": "A",
-          "verdict": "CONFIRMED",
+          "verdict": "PARTLY",
           "hand_checked": false,
           "outcome": "none",
           "statement": "A comparison mixes different quantities, definitions or conditions",
@@ -7910,7 +7899,7 @@
           "id": 8,
           "severity": "moderate",
           "tier": "A",
-          "verdict": "CONFIRMED",
+          "verdict": "PARTLY",
           "hand_checked": false,
           "outcome": "none",
           "statement": "Text, tables, figures or equations contradict each other",
@@ -8417,349 +8406,6 @@
       ]
     },
     {
-      "key": "queued_06",
-      "display_id": "Queued M06",
-      "short_label": "M06",
-      "title": "Anonymized paper. Published PDF check pending",
-      "year": null,
-      "citations": null,
-      "doi": "",
-      "arxiv_url": "",
-      "erratum_doi": "",
-      "erratum_label": "",
-      "public_badge": "Machine-Verified (Queued for PDF Check)",
-      "anonymized": true,
-      "lane": "quarantined_machine_verified",
-      "n_bricks": 8,
-      "materials": [
-        "graphene",
-        "graphene_oxide"
-      ],
-      "errors": [
-        {
-          "id": 1,
-          "severity": "major",
-          "tier": "B",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "Method details are missing or do not suit the stated result",
-          "claimed": "",
-          "corrected": ""
-        },
-        {
-          "id": 2,
-          "severity": "moderate",
-          "tier": "B",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "Text, tables, figures or equations contradict each other",
-          "claimed": "",
-          "corrected": ""
-        },
-        {
-          "id": 3,
-          "severity": "moderate",
-          "tier": "B",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "A comparison mixes different quantities, definitions or conditions",
-          "claimed": "",
-          "corrected": ""
-        },
-        {
-          "id": 4,
-          "severity": "moderate",
-          "tier": "A",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "Text, tables, figures or equations contradict each other",
-          "claimed": "",
-          "corrected": ""
-        }
-      ],
-      "bricks": [
-        {
-          "id": 325,
-          "paper_key": "queued_06",
-          "paper_label": "M06",
-          "paper_display": "Queued M06",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene_oxide",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "youngs_modulus",
-          "output_unit": "GPa",
-          "relation_type": "scalar_measurement",
-          "trend_direction": "none",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "oxygenated",
-            "loading_mode": "uniaxial_armchair",
-            "field_type": "scalar",
-            "temperature_k": 0,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "0K",
-              "details_withheld",
-              "dft_calculation",
-              "small_strain_linear_elastic"
-            ]
-          },
-          "formula_or_statement": "Value for Young’s modulus in graphene oxide. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "GPa",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 326,
-          "paper_key": "queued_06",
-          "paper_label": "M06",
-          "paper_display": "Queued M06",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene_oxide",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "youngs_modulus",
-          "output_unit": "GPa",
-          "relation_type": "scalar_measurement",
-          "trend_direction": "none",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "oxygenated",
-            "loading_mode": "uniaxial_zigzag",
-            "field_type": "scalar",
-            "temperature_k": 0,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "0K",
-              "details_withheld",
-              "dft_calculation",
-              "small_strain_linear_elastic"
-            ]
-          },
-          "formula_or_statement": "Value for Young’s modulus in graphene oxide. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "GPa",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 327,
-          "paper_key": "queued_06",
-          "paper_label": "M06",
-          "paper_display": "Queued M06",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "youngs_modulus",
-          "output_unit": "GPa",
-          "relation_type": "scalar_measurement",
-          "trend_direction": "none",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "pristine",
-            "loading_mode": "uniaxial_armchair",
-            "field_type": "scalar",
-            "temperature_k": 0,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "0K",
-              "details_withheld",
-              "dft_calculation",
-              "small_strain_linear_elastic"
-            ]
-          },
-          "formula_or_statement": "Value for Young’s modulus in graphene. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "GPa",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 328,
-          "paper_key": "queued_06",
-          "paper_label": "M06",
-          "paper_display": "Queued M06",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene_oxide",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "tensile_strength",
-          "output_unit": "GPa",
-          "relation_type": "scalar_measurement",
-          "trend_direction": "none",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "oxygenated",
-            "loading_mode": "uniaxial_armchair",
-            "field_type": "scalar",
-            "temperature_k": 0,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "0K",
-              "details_withheld",
-              "dft_calculation"
-            ]
-          },
-          "formula_or_statement": "Value for tensile strength in graphene oxide. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "GPa",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 329,
-          "paper_key": "queued_06",
-          "paper_label": "M06",
-          "paper_display": "Queued M06",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene_oxide",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "fracture_strain",
-          "output_unit": "dimensionless",
-          "relation_type": "scalar_measurement",
-          "trend_direction": "none",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "oxygenated",
-            "loading_mode": "uniaxial_armchair",
-            "field_type": "scalar",
-            "temperature_k": 0,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "0K",
-              "details_withheld",
-              "dft_calculation"
-            ]
-          },
-          "formula_or_statement": "Value for fracture strain in graphene oxide. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "dimensionless",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 330,
-          "paper_key": "queued_06",
-          "paper_label": "M06",
-          "paper_display": "Queued M06",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene_oxide",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "other_quantity",
-          "output_unit": "eV",
-          "relation_type": "threshold",
-          "trend_direction": "none",
-          "dependent_context": {
-            "structural_scale": "atomic",
-            "defect_topology": "oxygenated",
-            "loading_mode": "unspecified",
-            "field_type": "scalar",
-            "temperature_k": 0,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "0K",
-              "details_withheld",
-              "dft_calculation"
-            ]
-          },
-          "formula_or_statement": "Threshold for another quantity in graphene oxide. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "eV",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 331,
-          "paper_key": "queued_06",
-          "paper_label": "M06",
-          "paper_display": "Queued M06",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene_oxide",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "other_quantity",
-          "output_unit": "eV",
-          "relation_type": "scalar_measurement",
-          "trend_direction": "constant",
-          "dependent_context": {
-            "structural_scale": "atomic",
-            "defect_topology": "oxygenated",
-            "loading_mode": "unspecified",
-            "field_type": "scalar",
-            "temperature_k": 0,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "0K",
-              "details_withheld",
-              "dft_calculation"
-            ]
-          },
-          "formula_or_statement": "Value for another quantity in graphene oxide. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "eV",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 332,
-          "paper_key": "queued_06",
-          "paper_label": "M06",
-          "paper_display": "Queued M06",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene_oxide",
-          "input_qty": "other_quantity",
-          "input_unit": "dimensionless",
-          "output_qty": "band_gap",
-          "output_unit": "eV",
-          "relation_type": "scaling_law",
-          "trend_direction": "decreases",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "oxygenated",
-            "loading_mode": "unspecified",
-            "field_type": "scalar",
-            "temperature_k": 0,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "0K",
-              "details_withheld",
-              "dft_calculation"
-            ]
-          },
-          "formula_or_statement": "Band gap decreases with another quantity in graphene oxide (scaling law). Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "eV",
-          "location": "",
-          "quote": ""
-        }
-      ]
-    },
-    {
       "key": "queued_07",
       "display_id": "Queued M07",
       "short_label": "M07",
@@ -9074,17 +8720,6 @@
           "hand_checked": false,
           "outcome": "none",
           "statement": "A comparison mixes different quantities, definitions or conditions",
-          "claimed": "",
-          "corrected": ""
-        },
-        {
-          "id": 12,
-          "severity": "moderate",
-          "tier": "A",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "An interpretation conflicts with a definition, limit or symmetry",
           "claimed": "",
           "corrected": ""
         },
@@ -9661,17 +9296,6 @@
           "statement": "A conclusion goes beyond the evidence shown",
           "claimed": "",
           "corrected": ""
-        },
-        {
-          "id": 29,
-          "severity": "moderate",
-          "tier": "B",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "Text, tables, figures or equations contradict each other",
-          "claimed": "",
-          "corrected": ""
         }
       ],
       "bricks": [
@@ -9929,7 +9553,7 @@
           "id": 35,
           "severity": "moderate",
           "tier": "A",
-          "verdict": "CONFIRMED",
+          "verdict": "PARTLY",
           "hand_checked": false,
           "outcome": "none",
           "statement": "Text, tables, figures or equations contradict each other",
@@ -10134,247 +9758,6 @@
             ]
           },
           "formula_or_statement": "Another quantity increases with another quantity in another material. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "dimensionless",
-          "location": "",
-          "quote": ""
-        }
-      ]
-    },
-    {
-      "key": "queued_13",
-      "display_id": "Queued M13",
-      "short_label": "M13",
-      "title": "Anonymized paper. Published PDF check pending",
-      "year": null,
-      "citations": null,
-      "doi": "",
-      "arxiv_url": "",
-      "erratum_doi": "",
-      "erratum_label": "",
-      "public_badge": "Machine-Verified (Queued for PDF Check)",
-      "anonymized": true,
-      "lane": "quarantined_machine_verified",
-      "n_bricks": 6,
-      "materials": [
-        "defective_graphene",
-        "graphene"
-      ],
-      "errors": [
-        {
-          "id": 42,
-          "severity": "major",
-          "tier": "B",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "Method details are missing or do not suit the stated result",
-          "claimed": "",
-          "corrected": ""
-        },
-        {
-          "id": 43,
-          "severity": "major",
-          "tier": "A",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "A comparison mixes different quantities, definitions or conditions",
-          "claimed": "",
-          "corrected": ""
-        }
-      ],
-      "bricks": [
-        {
-          "id": 446,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
-          "material": "defective_graphene",
-          "input_qty": "ion_dose",
-          "input_unit": "withheld",
-          "output_qty": "tensile_strain",
-          "output_unit": "dimensionless",
-          "relation_type": "monotonic_trend",
-          "trend_direction": "non_monotonic",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "other_defect",
-            "loading_mode": "irradiation",
-            "field_type": "scalar",
-            "temperature_k": 300,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "300K",
-              "details_withheld"
-            ]
-          },
-          "formula_or_statement": "Tensile strain varies non-monotonically with ion dose in defective graphene. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "dimensionless",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 447,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
-          "material": "defective_graphene",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "tensile_strain",
-          "output_unit": "dimensionless",
-          "relation_type": "scalar_measurement",
-          "trend_direction": "constant",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "other_defect",
-            "loading_mode": "irradiation",
-            "field_type": "scalar",
-            "temperature_k": null,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "details_withheld"
-            ]
-          },
-          "formula_or_statement": "Value for tensile strain in defective graphene. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "dimensionless",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 448,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
-          "material": "graphene",
-          "input_qty": "ion_dose",
-          "input_unit": "withheld",
-          "output_qty": "defect_density",
-          "output_unit": "cm^-2",
-          "relation_type": "constitutive_equation",
-          "trend_direction": "increases",
-          "dependent_context": {
-            "structural_scale": "atomic",
-            "defect_topology": "point_vacancy",
-            "loading_mode": "irradiation",
-            "field_type": "scalar",
-            "temperature_k": null,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "details_withheld"
-            ]
-          },
-          "formula_or_statement": "Defect density increases with ion dose in graphene (equation). Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "dimensionless",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 449,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
-          "material": "defective_graphene",
-          "input_qty": "none",
-          "input_unit": "none",
-          "output_qty": "other_quantity",
-          "output_unit": "nm",
-          "relation_type": "scalar_measurement",
-          "trend_direction": "none",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "point_vacancy",
-            "loading_mode": "irradiation",
-            "field_type": "spatial_field",
-            "temperature_k": 300,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "300K",
-              "details_withheld"
-            ]
-          },
-          "formula_or_statement": "Value for another quantity in defective graphene. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "nm",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 450,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
-          "material": "defective_graphene",
-          "input_qty": "defect_density",
-          "input_unit": "dimensionless",
-          "output_qty": "tensile_strain",
-          "output_unit": "dimensionless",
-          "relation_type": "monotonic_trend",
-          "trend_direction": "non_monotonic",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "point_vacancy",
-            "loading_mode": "irradiation",
-            "field_type": "spatial_field",
-            "temperature_k": 300,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "300K",
-              "details_withheld"
-            ]
-          },
-          "formula_or_statement": "Tensile strain varies non-monotonically with defect density in defective graphene. Details withheld.",
-          "numeric_value": null,
-          "numeric_low": null,
-          "numeric_high": null,
-          "canonical_unit": "dimensionless",
-          "location": "",
-          "quote": ""
-        },
-        {
-          "id": 451,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
-          "material": "defective_graphene",
-          "input_qty": "temperature",
-          "input_unit": "K",
-          "output_qty": "defect_density",
-          "output_unit": "dimensionless",
-          "relation_type": "monotonic_trend",
-          "trend_direction": "increases",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "other_defect",
-            "loading_mode": "irradiation",
-            "field_type": "scalar",
-            "temperature_k": null,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "details_withheld"
-            ]
-          },
-          "formula_or_statement": "Defect density increases with temperature in defective graphene. Details withheld.",
           "numeric_value": null,
           "numeric_low": null,
           "numeric_high": null,
@@ -11393,7 +10776,7 @@
           "id": 49,
           "severity": "moderate",
           "tier": "A",
-          "verdict": "CONFIRMED",
+          "verdict": "PARTLY",
           "hand_checked": false,
           "outcome": "none",
           "statement": "A conclusion goes beyond the evidence shown",
@@ -11404,7 +10787,7 @@
           "id": 50,
           "severity": "moderate",
           "tier": "A",
-          "verdict": "CONFIRMED",
+          "verdict": "PARTLY",
           "hand_checked": false,
           "outcome": "none",
           "statement": "An equation has a missing factor or term, a wrong exponent or an invalid derivation",
@@ -13405,7 +12788,7 @@
           "id": 25,
           "severity": "moderate",
           "tier": "B",
-          "verdict": "CONFIRMED",
+          "verdict": "PARTLY",
           "hand_checked": false,
           "outcome": "none",
           "statement": "Text, tables, figures or equations contradict each other",
@@ -14695,11 +14078,657 @@
           "quote": ""
         }
       ]
+    },
+    {
+      "key": "warn_09",
+      "display_id": "Preprint W09",
+      "short_label": "W09",
+      "title": "Anonymized paper. Tier B caveat only",
+      "year": null,
+      "citations": null,
+      "doi": "",
+      "arxiv_url": "",
+      "erratum_doi": "",
+      "erratum_label": "",
+      "public_badge": "Tier-B Caveat Only",
+      "anonymized": true,
+      "lane": "admitted_with_warnings",
+      "n_bricks": 8,
+      "materials": [
+        "graphene",
+        "graphene_oxide"
+      ],
+      "errors": [
+        {
+          "id": 1,
+          "severity": "major",
+          "tier": "B",
+          "verdict": "CONFIRMED",
+          "hand_checked": false,
+          "outcome": "none",
+          "statement": "Method details are missing or do not suit the stated result",
+          "claimed": "",
+          "corrected": ""
+        },
+        {
+          "id": 2,
+          "severity": "moderate",
+          "tier": "B",
+          "verdict": "CONFIRMED",
+          "hand_checked": false,
+          "outcome": "none",
+          "statement": "Text, tables, figures or equations contradict each other",
+          "claimed": "",
+          "corrected": ""
+        },
+        {
+          "id": 3,
+          "severity": "moderate",
+          "tier": "B",
+          "verdict": "CONFIRMED",
+          "hand_checked": false,
+          "outcome": "none",
+          "statement": "A comparison mixes different quantities, definitions or conditions",
+          "claimed": "",
+          "corrected": ""
+        }
+      ],
+      "bricks": [
+        {
+          "id": 325,
+          "paper_key": "warn_09",
+          "paper_label": "W09",
+          "paper_display": "Preprint W09",
+          "lane": "admitted_with_warnings",
+          "material": "graphene_oxide",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "youngs_modulus",
+          "output_unit": "GPa",
+          "relation_type": "scalar_measurement",
+          "trend_direction": "none",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "oxygenated",
+            "loading_mode": "uniaxial_armchair",
+            "field_type": "scalar",
+            "temperature_k": 0,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "0K",
+              "details_withheld",
+              "dft_calculation",
+              "small_strain_linear_elastic"
+            ]
+          },
+          "formula_or_statement": "Value for Young’s modulus in graphene oxide. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "GPa",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 326,
+          "paper_key": "warn_09",
+          "paper_label": "W09",
+          "paper_display": "Preprint W09",
+          "lane": "admitted_with_warnings",
+          "material": "graphene_oxide",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "youngs_modulus",
+          "output_unit": "GPa",
+          "relation_type": "scalar_measurement",
+          "trend_direction": "none",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "oxygenated",
+            "loading_mode": "uniaxial_zigzag",
+            "field_type": "scalar",
+            "temperature_k": 0,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "0K",
+              "details_withheld",
+              "dft_calculation",
+              "small_strain_linear_elastic"
+            ]
+          },
+          "formula_or_statement": "Value for Young’s modulus in graphene oxide. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "GPa",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 327,
+          "paper_key": "warn_09",
+          "paper_label": "W09",
+          "paper_display": "Preprint W09",
+          "lane": "admitted_with_warnings",
+          "material": "graphene",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "youngs_modulus",
+          "output_unit": "GPa",
+          "relation_type": "scalar_measurement",
+          "trend_direction": "none",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "pristine",
+            "loading_mode": "uniaxial_armchair",
+            "field_type": "scalar",
+            "temperature_k": 0,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "0K",
+              "details_withheld",
+              "dft_calculation",
+              "small_strain_linear_elastic"
+            ]
+          },
+          "formula_or_statement": "Value for Young’s modulus in graphene. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "GPa",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 328,
+          "paper_key": "warn_09",
+          "paper_label": "W09",
+          "paper_display": "Preprint W09",
+          "lane": "admitted_with_warnings",
+          "material": "graphene_oxide",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "tensile_strength",
+          "output_unit": "GPa",
+          "relation_type": "scalar_measurement",
+          "trend_direction": "none",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "oxygenated",
+            "loading_mode": "uniaxial_armchair",
+            "field_type": "scalar",
+            "temperature_k": 0,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "0K",
+              "details_withheld",
+              "dft_calculation"
+            ]
+          },
+          "formula_or_statement": "Value for tensile strength in graphene oxide. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "GPa",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 329,
+          "paper_key": "warn_09",
+          "paper_label": "W09",
+          "paper_display": "Preprint W09",
+          "lane": "admitted_with_warnings",
+          "material": "graphene_oxide",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "fracture_strain",
+          "output_unit": "dimensionless",
+          "relation_type": "scalar_measurement",
+          "trend_direction": "none",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "oxygenated",
+            "loading_mode": "uniaxial_armchair",
+            "field_type": "scalar",
+            "temperature_k": 0,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "0K",
+              "details_withheld",
+              "dft_calculation"
+            ]
+          },
+          "formula_or_statement": "Value for fracture strain in graphene oxide. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "dimensionless",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 330,
+          "paper_key": "warn_09",
+          "paper_label": "W09",
+          "paper_display": "Preprint W09",
+          "lane": "admitted_with_warnings",
+          "material": "graphene_oxide",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "other_quantity",
+          "output_unit": "eV",
+          "relation_type": "threshold",
+          "trend_direction": "none",
+          "dependent_context": {
+            "structural_scale": "atomic",
+            "defect_topology": "oxygenated",
+            "loading_mode": "unspecified",
+            "field_type": "scalar",
+            "temperature_k": 0,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "0K",
+              "details_withheld",
+              "dft_calculation"
+            ]
+          },
+          "formula_or_statement": "Threshold for another quantity in graphene oxide. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "eV",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 331,
+          "paper_key": "warn_09",
+          "paper_label": "W09",
+          "paper_display": "Preprint W09",
+          "lane": "admitted_with_warnings",
+          "material": "graphene_oxide",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "other_quantity",
+          "output_unit": "eV",
+          "relation_type": "scalar_measurement",
+          "trend_direction": "constant",
+          "dependent_context": {
+            "structural_scale": "atomic",
+            "defect_topology": "oxygenated",
+            "loading_mode": "unspecified",
+            "field_type": "scalar",
+            "temperature_k": 0,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "0K",
+              "details_withheld",
+              "dft_calculation"
+            ]
+          },
+          "formula_or_statement": "Value for another quantity in graphene oxide. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "eV",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 332,
+          "paper_key": "warn_09",
+          "paper_label": "W09",
+          "paper_display": "Preprint W09",
+          "lane": "admitted_with_warnings",
+          "material": "graphene_oxide",
+          "input_qty": "other_quantity",
+          "input_unit": "dimensionless",
+          "output_qty": "band_gap",
+          "output_unit": "eV",
+          "relation_type": "scaling_law",
+          "trend_direction": "decreases",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "oxygenated",
+            "loading_mode": "unspecified",
+            "field_type": "scalar",
+            "temperature_k": 0,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "0K",
+              "details_withheld",
+              "dft_calculation"
+            ]
+          },
+          "formula_or_statement": "Band gap decreases with another quantity in graphene oxide (scaling law). Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "eV",
+          "location": "",
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "key": "warn_10",
+      "display_id": "Preprint W10",
+      "short_label": "W10",
+      "title": "Anonymized paper. Tier B caveat only",
+      "year": null,
+      "citations": null,
+      "doi": "",
+      "arxiv_url": "",
+      "erratum_doi": "",
+      "erratum_label": "",
+      "public_badge": "Tier-B Caveat Only",
+      "anonymized": true,
+      "lane": "admitted_with_warnings",
+      "n_bricks": 6,
+      "materials": [
+        "defective_graphene",
+        "graphene"
+      ],
+      "errors": [
+        {
+          "id": 42,
+          "severity": "major",
+          "tier": "B",
+          "verdict": "CONFIRMED",
+          "hand_checked": false,
+          "outcome": "none",
+          "statement": "Method details are missing or do not suit the stated result",
+          "claimed": "",
+          "corrected": ""
+        },
+        {
+          "id": 43,
+          "severity": "moderate",
+          "tier": "B",
+          "verdict": "PARTLY",
+          "hand_checked": false,
+          "outcome": "none",
+          "statement": "A comparison mixes different quantities, definitions or conditions",
+          "claimed": "",
+          "corrected": ""
+        }
+      ],
+      "bricks": [
+        {
+          "id": 446,
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
+          "material": "defective_graphene",
+          "input_qty": "ion_dose",
+          "input_unit": "withheld",
+          "output_qty": "tensile_strain",
+          "output_unit": "dimensionless",
+          "relation_type": "monotonic_trend",
+          "trend_direction": "non_monotonic",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "other_defect",
+            "loading_mode": "irradiation",
+            "field_type": "scalar",
+            "temperature_k": 300,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "300K",
+              "details_withheld"
+            ]
+          },
+          "formula_or_statement": "Tensile strain varies non-monotonically with ion dose in defective graphene. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "dimensionless",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 447,
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
+          "material": "defective_graphene",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "tensile_strain",
+          "output_unit": "dimensionless",
+          "relation_type": "scalar_measurement",
+          "trend_direction": "constant",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "other_defect",
+            "loading_mode": "irradiation",
+            "field_type": "scalar",
+            "temperature_k": null,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "details_withheld"
+            ]
+          },
+          "formula_or_statement": "Value for tensile strain in defective graphene. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "dimensionless",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 448,
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
+          "material": "graphene",
+          "input_qty": "ion_dose",
+          "input_unit": "withheld",
+          "output_qty": "defect_density",
+          "output_unit": "cm^-2",
+          "relation_type": "constitutive_equation",
+          "trend_direction": "increases",
+          "dependent_context": {
+            "structural_scale": "atomic",
+            "defect_topology": "point_vacancy",
+            "loading_mode": "irradiation",
+            "field_type": "scalar",
+            "temperature_k": null,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "details_withheld"
+            ]
+          },
+          "formula_or_statement": "Defect density increases with ion dose in graphene (equation). Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "dimensionless",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 449,
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
+          "material": "defective_graphene",
+          "input_qty": "none",
+          "input_unit": "none",
+          "output_qty": "other_quantity",
+          "output_unit": "nm",
+          "relation_type": "scalar_measurement",
+          "trend_direction": "none",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "point_vacancy",
+            "loading_mode": "irradiation",
+            "field_type": "spatial_field",
+            "temperature_k": 300,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "300K",
+              "details_withheld"
+            ]
+          },
+          "formula_or_statement": "Value for another quantity in defective graphene. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "nm",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 450,
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
+          "material": "defective_graphene",
+          "input_qty": "defect_density",
+          "input_unit": "dimensionless",
+          "output_qty": "tensile_strain",
+          "output_unit": "dimensionless",
+          "relation_type": "monotonic_trend",
+          "trend_direction": "non_monotonic",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "point_vacancy",
+            "loading_mode": "irradiation",
+            "field_type": "spatial_field",
+            "temperature_k": 300,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "300K",
+              "details_withheld"
+            ]
+          },
+          "formula_or_statement": "Tensile strain varies non-monotonically with defect density in defective graphene. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "dimensionless",
+          "location": "",
+          "quote": ""
+        },
+        {
+          "id": 451,
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
+          "material": "defective_graphene",
+          "input_qty": "temperature",
+          "input_unit": "K",
+          "output_qty": "defect_density",
+          "output_unit": "dimensionless",
+          "relation_type": "monotonic_trend",
+          "trend_direction": "increases",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "other_defect",
+            "loading_mode": "irradiation",
+            "field_type": "scalar",
+            "temperature_k": null,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "details_withheld"
+            ]
+          },
+          "formula_or_statement": "Defect density increases with temperature in defective graphene. Details withheld.",
+          "numeric_value": null,
+          "numeric_low": null,
+          "numeric_high": null,
+          "canonical_unit": "dimensionless",
+          "location": "",
+          "quote": ""
+        }
+      ]
     }
   ],
   "chains": [
     {
       "id": 1,
+      "lane": "ADMITTED_WITH_WARNINGS",
+      "hops": 2,
+      "all_hops_pdf_verified": false,
+      "materials": [
+        "defective_graphene",
+        "graphene"
+      ],
+      "bridges": [
+        "subtype_to_gen"
+      ],
+      "quantities": [
+        "ion_dose",
+        "tensile_strain",
+        "youngs_modulus_2d"
+      ],
+      "steps": [
+        {
+          "law_id": 446,
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
+          "material": "defective_graphene",
+          "input_qty": "ion_dose",
+          "output_qty": "tensile_strain",
+          "formula_or_statement": "Tensile strain varies non-monotonically with ion dose in defective graphene. Details withheld.",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "other_defect",
+            "loading_mode": "irradiation",
+            "field_type": "scalar",
+            "temperature_k": 300,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "300K",
+              "details_withheld"
+            ]
+          },
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
+          "reason_hand_checked": false
+        },
+        {
+          "law_id": 521,
+          "paper_key": "1611.01555",
+          "paper_label": "arXiv:1611.01555",
+          "paper_display": "arXiv:1611.01555",
+          "lane": "clean_audited",
+          "material": "graphene",
+          "input_qty": "tensile_strain",
+          "output_qty": "youngs_modulus_2d",
+          "formula_or_statement": "At finite temperature (300 K), the effective in-plane tangent modulus of graphene increases with increasing tensile strain as thermal rippling is suppressed.",
+          "dependent_context": {
+            "structural_scale": "single_sheet_or_tube",
+            "defect_topology": "pristine",
+            "loading_mode": "uniaxial_general",
+            "field_type": "scalar",
+            "temperature_k": 300,
+            "frequency_hz": null,
+            "validity_assumptions": [
+              "finite_temperature_thermal_rippling",
+              "nonlinear_thermoelasticity",
+              "300K"
+            ]
+          },
+          "reason": "",
+          "reason_tier": "",
+          "reason_hand_checked": false
+        }
+      ]
+    },
+    {
+      "id": 2,
       "lane": "ADMITTED_WITH_WARNINGS",
       "hops": 2,
       "all_hops_pdf_verified": false,
@@ -16155,7 +16184,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 5,
       "lane": "BLOCKED",
       "hops": 3,
       "all_hops_pdf_verified": false,
@@ -16177,10 +16206,10 @@
       "steps": [
         {
           "law_id": 446,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
           "material": "defective_graphene",
           "input_qty": "ion_dose",
           "output_qty": "tensile_strain",
@@ -16197,8 +16226,8 @@
               "details_withheld"
             ]
           },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
           "reason_hand_checked": false
         },
         {
@@ -16276,10 +16305,10 @@
       "steps": [
         {
           "law_id": 446,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
           "material": "defective_graphene",
           "input_qty": "ion_dose",
           "output_qty": "tensile_strain",
@@ -16296,8 +16325,8 @@
               "details_withheld"
             ]
           },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
           "reason_hand_checked": false
         },
         {
@@ -16377,10 +16406,10 @@
       "steps": [
         {
           "law_id": 446,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
           "material": "defective_graphene",
           "input_qty": "ion_dose",
           "output_qty": "tensile_strain",
@@ -16397,8 +16426,8 @@
               "details_withheld"
             ]
           },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
           "reason_hand_checked": false
         },
         {
@@ -16478,10 +16507,10 @@
       "steps": [
         {
           "law_id": 451,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
           "material": "defective_graphene",
           "input_qty": "temperature",
           "output_qty": "defect_density",
@@ -16497,8 +16526,8 @@
               "details_withheld"
             ]
           },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
           "reason_hand_checked": false
         },
         {
@@ -16577,10 +16606,10 @@
       "steps": [
         {
           "law_id": 451,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
           "material": "defective_graphene",
           "input_qty": "temperature",
           "output_qty": "defect_density",
@@ -16596,8 +16625,8 @@
               "details_withheld"
             ]
           },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
           "reason_hand_checked": false
         },
         {
@@ -18674,7 +18703,7 @@
       ]
     },
     {
-      "id": 2,
+      "id": 3,
       "lane": "BLOCKED",
       "hops": 2,
       "all_hops_pdf_verified": false,
@@ -18745,7 +18774,7 @@
       ]
     },
     {
-      "id": 3,
+      "id": 4,
       "lane": "BLOCKED",
       "hops": 2,
       "all_hops_pdf_verified": false,
@@ -18764,10 +18793,10 @@
       "steps": [
         {
           "law_id": 446,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
           "material": "defective_graphene",
           "input_qty": "ion_dose",
           "output_qty": "tensile_strain",
@@ -18784,8 +18813,8 @@
               "details_withheld"
             ]
           },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
           "reason_hand_checked": false
         },
         {
@@ -18816,79 +18845,6 @@
       ]
     },
     {
-      "id": 5,
-      "lane": "BLOCKED",
-      "hops": 2,
-      "all_hops_pdf_verified": false,
-      "materials": [
-        "defective_graphene",
-        "graphene"
-      ],
-      "bridges": [
-        "subtype_to_gen"
-      ],
-      "quantities": [
-        "ion_dose",
-        "tensile_strain",
-        "youngs_modulus_2d"
-      ],
-      "steps": [
-        {
-          "law_id": 446,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
-          "material": "defective_graphene",
-          "input_qty": "ion_dose",
-          "output_qty": "tensile_strain",
-          "formula_or_statement": "Tensile strain varies non-monotonically with ion dose in defective graphene. Details withheld.",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "other_defect",
-            "loading_mode": "irradiation",
-            "field_type": "scalar",
-            "temperature_k": 300,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "300K",
-              "details_withheld"
-            ]
-          },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
-          "reason_hand_checked": false
-        },
-        {
-          "law_id": 521,
-          "paper_key": "1611.01555",
-          "paper_label": "arXiv:1611.01555",
-          "paper_display": "arXiv:1611.01555",
-          "lane": "clean_audited",
-          "material": "graphene",
-          "input_qty": "tensile_strain",
-          "output_qty": "youngs_modulus_2d",
-          "formula_or_statement": "At finite temperature (300 K), the effective in-plane tangent modulus of graphene increases with increasing tensile strain as thermal rippling is suppressed.",
-          "dependent_context": {
-            "structural_scale": "single_sheet_or_tube",
-            "defect_topology": "pristine",
-            "loading_mode": "uniaxial_general",
-            "field_type": "scalar",
-            "temperature_k": 300,
-            "frequency_hz": null,
-            "validity_assumptions": [
-              "finite_temperature_thermal_rippling",
-              "nonlinear_thermoelasticity",
-              "300K"
-            ]
-          },
-          "reason": "",
-          "reason_tier": "",
-          "reason_hand_checked": false
-        }
-      ]
-    },
-    {
       "id": 8,
       "lane": "BLOCKED",
       "hops": 2,
@@ -18908,10 +18864,10 @@
       "steps": [
         {
           "law_id": 451,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
           "material": "defective_graphene",
           "input_qty": "temperature",
           "output_qty": "defect_density",
@@ -18927,8 +18883,8 @@
               "details_withheld"
             ]
           },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
           "reason_hand_checked": false
         },
         {
@@ -18979,10 +18935,10 @@
       "steps": [
         {
           "law_id": 451,
-          "paper_key": "queued_13",
-          "paper_label": "M13",
-          "paper_display": "Queued M13",
-          "lane": "quarantined_machine_verified",
+          "paper_key": "warn_10",
+          "paper_label": "W10",
+          "paper_display": "Preprint W10",
+          "lane": "admitted_with_warnings",
           "material": "defective_graphene",
           "input_qty": "temperature",
           "output_qty": "defect_density",
@@ -18998,8 +18954,8 @@
               "details_withheld"
             ]
           },
-          "reason": "A comparison mixes different quantities, definitions or conditions",
-          "reason_tier": "A",
+          "reason": "Method details are missing or do not suit the stated result",
+          "reason_tier": "B",
           "reason_hand_checked": false
         },
         {

@@ -17,7 +17,7 @@ const metrics = [
     <div class="intro">
       <p class="eyebrow">Materials science · Admission rules</p>
       <h2 id="pilot-title">Three lanes for physical laws</h2>
-      <p>Our <code>cond-mat.mtrl-sci</code> corpus covers graphene, carbon nanotubes, h-BN, borophene, carbyne, fiber bundles and 2D fracture mechanics. All {pilot.papers} papers went through blinded recomputation (Stage 1) and independent cross-model verification (Stage 2).</p>
+      <p>Our <code>cond-mat.mtrl-sci</code> corpus covers graphene, carbon nanotubes, h-BN, borophene, carbyne, fiber bundles and 2D fracture mechanics. All {pilot.papers} papers went through blinded recomputation (Stage 1). A model from a different family then checked the {pilot.crossChecked} papers with moderate or major flags (Stage 2). The other {pilot.papers - pilot.crossChecked} had only minor ones.</p>
       <p>Each physical law becomes a “brick” in the knowledge graph. It carries units, validity conditions and the review decision. The {pilot.bricks} bricks use the FormalGen {pilot.version} schema. These counts describe this corpus only. They cannot establish recall or an error rate for the field.</p>
       <a class="text-link" href="/explorer">Open the Firewall Explorer <Icon name="arrow"/></a>
     </div>
@@ -41,6 +41,7 @@ const metrics = [
       </table>
     </div>
   </div>
+  <p class="correction" id="pilot-correction"><strong>Correction, <time datetime="2026-12-27">27 December 2026</time>.</strong> This page said that all 50 papers had cross-model verification. In fact, 18 had been checked only by the model that audited them, and 3 had no moderate or major flags to check. A model from a different family has now checked the 18. We then reread the disputed findings, dropped four and lowered one to a Tier B caveat. Two papers moved from the possible Tier A group to Tier B, and one chain moved from blocked to conditional.</p>
   <div class="disclosure">
     <div>
       <h3>Responsible disclosure</h3>
@@ -56,6 +57,7 @@ const metrics = [
 </section>
 <style>
   #pilot { padding-bottom: clamp(44px,5vw,72px); scroll-margin-top: 20px }
+  .correction { max-width: 78ch; margin-block: 28px; padding-left: 16px; border-left: 3px solid var(--accent); font-size: .93rem }
   .scope { font-size: .9rem; color: var(--soft); margin-bottom: 12px }
   .metrics { display: grid; grid-template-columns: repeat(4,1fr); border-block: 1px solid var(--line); padding-block: 26px }
   .metrics div { display: flex; flex-direction: column; gap: 7px; padding: 3px 12px 3px 12%; border-left: 1px solid var(--line) }
