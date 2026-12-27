@@ -15,7 +15,7 @@ const cli = 'claude mcp add --transport stdio ci4sci -- ' + start;
   </ol>
   <h3>How the field counts work</h3>
   <p>Each field counts papers with a recomputation run (Stage 2a) and a cross-model verification run (Stage 2b) separately. Repeat runs count once per paper per stage. Fetched counts cover available LaTeX or PDF sources.</p>
-  <p>Each Tier A finding with verdict <code>CONFIRMED</code> or <code>PARTLY</code> and major, moderate or minor severity contributes one row. The paper count deduplicates those rows. Findings resolved in print, rejected on review or on hold for a journal check do not count. This rule does not require an individual PDF check or an author reply. The <a href="/ledger#policy">public release rules</a> are separate.</p>
+  <p>Each Tier A finding with verdict <code>CONFIRMED</code> or <code>PARTLY</code> and major or moderate severity contributes one row. Minor findings do not count. The paper count deduplicates those rows. Findings resolved in print, rejected on review or on hold for a journal check do not count. This rule does not require an individual PDF check or an author reply. The <a href="/ledger#policy">public release rules</a> are separate.</p>
   <p class="note">The timer runs on the audit workstation. The <a href="/explorer#programs">public counts</a> change only after a reviewed export and site rebuild.</p>
 </section>
 <section id="mcp">

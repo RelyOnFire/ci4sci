@@ -63,7 +63,7 @@ class ExportTest(unittest.TestCase):
         raw = self.output.read_bytes()
         data = json.loads(raw)
         self.assertEqual(data['verticals'], {field: dict(audited=2, rechecked=1,
-            tier_a_findings=3, papers_with_tier_a=2, fetched=3) for field in VERTICALS})
+            tier_a_findings=2, papers_with_tier_a=1, fetched=3) for field in VERTICALS})
         self.assertEqual(data['source'], 'sqlite')
         self.assertEqual(data['dossiers'], [])
         self.assertNotIn(SECRET.encode(), raw)

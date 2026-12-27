@@ -33,7 +33,7 @@ WITH stages AS (
 ), hits AS (
     SELECT node FROM error
     WHERE tier='A' AND verdict IN ('CONFIRMED', 'PARTLY')
-      AND severity IN ('major', 'moderate', 'minor')
+      AND severity IN ('major', 'moderate')
 )
 SELECT
  (SELECT count(*) FROM stages WHERE recomputed),

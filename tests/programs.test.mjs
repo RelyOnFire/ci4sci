@@ -29,7 +29,7 @@ test('new field counts use the same validated export in both views',()=>{
     for (const link of ['/explorer/site_data.json','/ledger#impact','/method#sweep','/method#mcp'])
       assert.ok(html.includes('href="'+link+'"'));
   }
-  assert.match(plain(method),/CONFIRMED or PARTLY.*major, moderate or minor/);
+  assert.match(plain(method),/CONFIRMED or PARTLY.*major or moderate severity contributes one row\. Minor findings do not count/);
 });
 
 test('release status gates every new public case, without identifying a paper',()=>{

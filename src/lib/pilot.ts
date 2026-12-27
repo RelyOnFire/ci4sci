@@ -62,5 +62,5 @@ export const pilot = {
   verifiedCascades: summary.pdf_verified_3hop_chains,
   conditionalChains: summary.warn_chains,
   preprintErrors: summary.preprint_fixes_caught,
-  revisedPapers: 4, // Historical version comparison in the Method page.
+  revisedPapers: 5, // Historical version comparison in the Method page.
 } as const;

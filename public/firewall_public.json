@@ -30,7 +30,7 @@
       "wrong_unit_dimension": 1
     },
     "filtered_false_positives_total": 112,
-    "preprint_fixes_caught": 6,
+    "preprint_fixes_caught": 7,
     "human_audit_rejections": 1
   },
   "papers": [
@@ -950,17 +950,6 @@
           "statement": "Factor-of-4 error in shear modulus G and wrong sign of Poisson's ratio nu in the continuum-elasticity model",
           "claimed": "G = 11.8 TPa, nu = 0.386",
           "corrected": "G = 47.3 TPa, nu = -0.654"
-        },
-        {
-          "id": 52,
-          "severity": "moderate",
-          "tier": "A",
-          "verdict": "CONFIRMED",
-          "hand_checked": false,
-          "outcome": "none",
-          "statement": "Internal contradiction in strain-dependent band gap between Abstract and Results/Conclusions",
-          "claimed": "3.2 to 4.4 eV (+1.2 eV, +37.5%) in Abstract",
-          "corrected": "2.58 to 4.71 eV (+2.13 eV, +83%) per Results (p. 4) and Conclusions (p. 13)"
         }
       ],
       "bricks": [

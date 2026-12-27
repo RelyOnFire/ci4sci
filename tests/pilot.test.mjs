@@ -47,7 +47,7 @@ test('context comparisons and multi-paper paths reflect the expanded corpus', ()
 test('method separates preprint corrections, overturned flags and published examples', () => {
   const method = read('method.html');
   const copy = text(method);
-  assert.match(copy,/6 preprint errors across 4 papers/);
+  assert.match(copy,/7 preprint errors across 5 papers/);
   assert.match(copy,/four times too large.*withdrew the flag/);
   assert.match(copy,/direct simulation.*case I.*disclosed the approximation.*ADMITTED_WITH_WARNINGS/);
   const cases = method.split('id="cases"')[1].split('</section>')[0];

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-27",
   "dossiers": [
     {
       "case": "dose-label",
@@ -23,9 +23,9 @@
     "fusion_plasma": {
       "audited": 10,
       "fetched": 50,
-      "papers_with_tier_a": 4,
+      "papers_with_tier_a": 3,
       "rechecked": 8,
-      "tier_a_findings": 6
+      "tier_a_findings": 5
     },
     "superconductors": {
       "audited": 19,

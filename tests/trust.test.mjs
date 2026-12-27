@@ -29,7 +29,7 @@ test('both exports match the reviewed frozen snapshot, including nested free tex
   assert.ok(raw===read('science/explorer/firewall_public.json'),'Public scanner and Explorer datasets diverged');
   // Change only after disclosure review. Never dump a mismatched corpus into a build log.
   assert.equal(createHash('sha256').update(raw.replaceAll('\r\n','\n')).digest('hex'),
-    'fdcaf4b276463c2b2fe31baa9785288b0480c2651e8e676ad0de92d849e166e2');
+    '234736b504366b483f3bdf15938adf9bccd956cc70ba87e38c70e56420eeaeaa');
   for (const p of papers.filter(p=>p.anonymized)) {
     assert.ok(/^(case_study_[a-z]|(warn|queued)_\d+)$/.test(p.key));
     assert.ok(!/https?:|\b10\.\d{4,9}\/|\b\d{4}\.\d{4,5}\b/i.test(JSON.stringify(p)));
@@ -141,7 +141,7 @@ test('title phrases, method names, exact values and new fields cannot enter anon
 
 // Prose about unnamed papers may use only listed numbers and proper nouns. A rejected
 // term is not printed, and no term from an anonymized paper belongs in these lists.
-const numbers = new Set(['14','6','4',pilot.reviewedFindings,pilot.handChecked,pilot.unpublishedFindings].map(String));
+const numbers = new Set(['14','7','5',pilot.reviewedFindings,pilot.handChecked,pilot.unpublishedFindings].map(String));
 const nouns = new Set(`Reviewers DOIs PDF PDFs SymPy Tier A B I Poisson-ratio Poisson’s ADMITTED_WITH_WARNINGS`.split(/\s+/));
 function checkProse(html,where) {
   const blocks = html.replaceAll(pilot.scope,'').replace(/CI4Sci(?:’s)?/g,'Reviewers').replace(/Case study [A-I](?= ·)/g,'').replace(/<nav\b.*?<\/nav>/gs,'')

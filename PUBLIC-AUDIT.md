@@ -2,6 +2,8 @@
 
 > **Update, 23 December 2026.** Anonymized records now carry only broad finding classes and shared vocabulary. One paper moved from the machine-flagged lane to Tier B because its Tier A flag was not supported. The pilot still has 50 papers, 376 laws and 76 chains. Lane counts are now 8 papers with 58 laws under Tier B and 18 papers with 135 laws awaiting a PDF check. The text below records the 20 December review.
 
+> **Update, 27 December 2026.** One pilot finding on the named carbyne paper was already resolved in the journal version and is no longer listed. The pilot now records seven resolved preprint errors across five papers. Lanes, laws, chains and comparisons are unchanged. In the field audits, one finding was lowered to minor, and minor findings no longer count, which leaves 39 Tier A findings in 18 papers.
+
 Scope is the public repository as it stood on 20 December 2026 (that commit is no longer available), its static output and the deployed site. The review covers the public records as presented. It does not independently adjudicate the underlying papers. No upstream working files were used.
 
 ## Findings before edits
