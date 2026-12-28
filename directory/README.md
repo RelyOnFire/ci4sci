@@ -26,17 +26,17 @@ A useful answer to the first request can be that no Tier A problem was found.
 
 ## Requirements
 
-- For the physics audit, a session in which Claude can run Python. SymPy, NumPy and SciPy help with some calculations. The plugin does not install anything.
+- For the physics audit, a session in which Claude can run Python. SymPy, NumPy and SciPy help with some calculations. The plugin does not add any software.
 - For the citation check, a session with web access to the two registries.
 - LaTeX or Markdown works best. Text extracted from a PDF can lose symbols, so compare any problem with the PDF page.
 
 ## What it reads, runs and sends
 
-- **Contents.** This edition contains written instructions only. It has no scripts, hooks, background processes, telemetry, accounts or keys.
+- **Contents.** This edition contains written instructions only. It has no program files, background processes, telemetry or accounts.
 - **Files.** The skills have Claude read the manuscript and bibliography files you name.
 - **Python.** The physics audit has Claude write and run short calculations with the access your session allows. Isolated Python is **not** a security sandbox, so review the code before you approve it.
 - **Network.** The citation check asks first. If you agree, the DOIs in your bibliography are sent to `api.crossref.org` and `api.openalex.org`, two public scholarly registries that CI4Sci does not run. The skill tells Claude to send them no other text.
-- **Your manuscript.** Claude reads the text you ask it to check, under the terms of your own Claude plan. CI4Sci runs no server for this plugin and does not receive your text or results. Anthropic shows publishers totals such as installs and how often each skill runs.
+- **Your manuscript.** Claude reads the text you ask it to check, under the terms of your own Claude plan. CI4Sci runs no server for this plugin and does not receive your text or results. Anthropic shows publishers totals such as how many people added the plugin and how often each skill runs.
 
 [Privacy policy](https://ci4sci.org/privacy)
 

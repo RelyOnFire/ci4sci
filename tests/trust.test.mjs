@@ -51,8 +51,9 @@ test('the directory edition holds instructions only', () => {
   for (const f of files.filter(f=>!f.endsWith('.png'))) {
     const s = read(f);
     assert.ok(!s.startsWith('#!') && !s.includes('\0'),f);
+    // The directory's word check refused 0.2.1 for an interpreter command and the word "installed".
     // No reference to a file the edition lacks, no install or download commands, no indented code.
-    assert.doesNotMatch(s,/PLUGIN_ROOT|check_refs|render_report|\.py\b|git clone|\bpip\b|\bnpm\b|\buvx?\b|curl|wget/i,f);
+    assert.doesNotMatch(s,/PLUGIN_ROOT|check_refs|render_report|\.py\b|git clone|\bpip|\bnpm|\bnpx|\buvx?\b|curl|wget|install|download|python3|\bvenv|site-packages|~\/|\bsudo\b|\bbash\b|\bshell\b|\bhooks?\b|credential|\$[{A-Z]|(^|\s)--?[a-z]|\.mcp|claude\.md|agents?\.md|&#|window\./i,f);
     if (!f.endsWith('.json')) assert.doesNotMatch(s,/^ {4,}\S/m,f);
     if (!f.endsWith('.json')) assert.doesNotMatch(s.replace(/not\W+a security sandbox/g,''),/sandbox/i,f);
   }
