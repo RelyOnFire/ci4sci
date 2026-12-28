@@ -16,6 +16,9 @@ export const betaRequest = repository + '/issues/new?' + new URLSearchParams({
     '<!-- Public issue. Share only your broad subfield and count. Never attach a manuscript or include links, names, email, paper identifiers or findings. -->',
 }).toString();
 
+// The public listing in Anthropic's plugin directory.
+export const directoryListing = 'https://claude.ai/customize/plugins/id/2904f90b-899a-4916-ad4a-0f79e27148b5%40anthropic-plugin-directory?via=directory';
+
 export const installCommands = [
   'claude plugin marketplace add RelyOnFire/ci4sci',
   'claude plugin install ci4sci@ci4sci',

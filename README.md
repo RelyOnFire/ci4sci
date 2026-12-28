@@ -4,6 +4,8 @@ Continuous Integration for Science — Manuscript consistency checks and a Stage
 
 Use the [standalone scanner](https://ci4sci.org/#skills) offline with no manuscript upload. For model-assisted checks, review your provider’s data policy before opening a draft.
 
+[Add CI4Sci to Claude](https://claude.ai/customize/plugins/id/2904f90b-899a-4916-ad4a-0f79e27148b5%40anthropic-plugin-directory?via=directory) from Anthropic’s plugin directory, or run these in a terminal for the full plugin with its scripts:
+
 ```sh
 claude plugin marketplace add RelyOnFire/ci4sci
 claude plugin install ci4sci@ci4sci

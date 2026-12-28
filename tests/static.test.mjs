@@ -117,6 +117,7 @@ test('homepage and Explorer share the local quick start and public beta flow', (
   const hero = html('/').split('id="pilot"')[0];
   assert.ok(hero.includes('href="/explorer"'));
   assert.match(hero,/standalone citation scanner.*offline.*no manuscript uploads.*Claude Code may send draft text/);
+  assert.match(hero,/href="https:\/\/claude\.ai\/customize\/plugins\/id\/2904f90b-899a-4916-ad4a-0f79e27148b5%40anthropic-plugin-directory\?via=directory"[^>]*>Add to Claude/);
   assert.match(hero,/SymPy/);
   assert.ok(existsSync('science/tools/check_refs.py'));
   assert.ok(existsSync('science/explorer/firewall_public.json'));

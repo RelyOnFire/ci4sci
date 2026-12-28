@@ -3,7 +3,7 @@ import Programs from '../components/Programs.astro';
 import Site from '../layouts/Site.astro';
 import Pilot from '../components/Pilot.astro';
 import { pilot } from '../lib/pilot';
-import { betaRequest, installCommands } from '../lib/site';
+import { betaRequest, directoryListing, installCommands } from '../lib/site';
 import Stack from '../components/Stack.astro';
 import Icon from '../components/Icon.astro';
 import CodeBlock from '../components/CodeBlock.astro';
@@ -17,10 +17,14 @@ import plot from '../surface.svg?url';
       <p class="eyebrow">Continuous integration for science</p>
       <h1 id="headline">Check the physics<br/>before you <em>submit.</em></h1>
       <p class="lead">Check equations, units and tables for inconsistencies. Two models cross-check the derivation. Reviewers use SymPy or a numerical solver and check the published PDF before contacting authors.</p>
+      <div class="add">
+        <a class="button primary" href={directoryListing}>Add to Claude <Icon name="external"/></a>
+        <span>Or run these in a terminal:</span>
+      </div>
       <CodeBlock source={installCommands} language="bash" name="Install in Claude Code" copyLabel="Claude Code install commands" />
-      <p class="privacy">The <a href="#skills">standalone citation scanner</a> runs offline with no manuscript uploads. Claude Code may send draft text to your model provider.</p>
+      <p class="privacy">The <a href="#skills">standalone citation scanner</a> runs offline with no manuscript uploads. Claude Code may send draft text to your model provider. In the Claude app, Anthropic processes the text you share.</p>
       <div class="actions">
-        <a class="button primary" href="/explorer">Explore {pilot.papers} papers <Icon name="arrow"/></a>
+        <a class="button" href="/explorer">Explore {pilot.papers} papers <Icon name="arrow"/></a>
         <a class="button" href="#programs">Audits by field</a>
         <a class="text-link" href="/method#mcp">MCP setup <Icon name="arrow" size={16}/></a>
       </div>
@@ -102,6 +106,8 @@ import plot from '../surface.svg?url';
   .hero h1 { font-size: min(5.04vw,4.29rem); letter-spacing: -.046em; line-height: 1.045; font-weight: 525; text-wrap: initial }
   .hero em { color: var(--accent); font-weight: 500; letter-spacing: -.035em }
   .lead { max-width: 535px; width: 92%; margin: 21px 0 18px; font-size: clamp(1.04rem,1.32vw,1.16rem); line-height: 1.66; letter-spacing: -.015em; text-wrap: pretty }
+  .add { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px }
+  .add span { color: var(--soft); font-size: .9rem }
   .actions { display: flex; gap: 14px; flex-wrap: wrap }
   .actions .text-link { padding-inline:0; align-self:center }
   .plate { margin: -5% -5% -5% -1.5% }
