@@ -20,8 +20,8 @@ const cli = 'claude mcp add --transport stdio ci4sci -- ' + start;
 </section>
 <section id="mcp">
   <h2>Run CI4Sci via MCP</h2>
-  <p>Claude Desktop, Claude Code and Cursor can call the deterministic checks through the Model Context Protocol (MCP). Server v0.2.2 supports local stdio and Streamable HTTP. These examples use stdio.</p>
-  <p><strong>Before starting</strong>, install <code>uv</code> (which provides <code>uvx</code>). The public skills pack is separate. This configuration installs <code>ci4sci-mcp</code> v0.2.2 from PyPI using Python MCP SDK 2.4.0.</p>
+  <p>Claude Desktop, Claude Code and Cursor can call the deterministic checks through the Model Context Protocol (MCP). Server v0.2.3 supports local stdio and Streamable HTTP. These examples use stdio.</p>
+  <p><strong>Before starting</strong>, install <code>uv</code> (which provides <code>uvx</code>). The public skills pack is separate. This configuration installs <code>ci4sci-mcp</code> v0.2.3 from PyPI using Python MCP SDK 2.4.0.</p>
   <h3>Start the server directly</h3>
   <p>For a standalone check, run the command below. It waits for a client on standard input. Stop it with Ctrl+C. The two clients below start their own process.</p>
   <CodeBlock source={start} language="bash" name="uvx · stdio" copyLabel="CI4Sci MCP startup command"/>
