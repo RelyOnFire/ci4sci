@@ -29,6 +29,11 @@ test('new field counts use the same validated export in both views',()=>{
     for (const link of ['/explorer/site_data.json','/ledger#impact','/method#sweep','/method#mcp'])
       assert.ok(html.includes('href="'+link+'"'));
   }
+  for(const name of ['index','explorer']){
+    const note = plain(read('dist/'+name+'.html').split('id="source-correction"')[1].split('</p>')[0]);
+    assert.match(note,/from 39 to 36 Tier A findings, still in 18 papers.*from 49 to 48/s);
+    assert.doesNotMatch(note,/et al|\b\d{4}\.\d{4,5}\b/);
+  }
   assert.match(plain(method),/CONFIRMED or PARTLY.*major or moderate severity contributes one row\. Minor findings do not count/);
 });
 

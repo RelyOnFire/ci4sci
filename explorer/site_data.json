@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-28",
   "dossiers": [
     {
       "case": "dose-label",
@@ -18,10 +18,10 @@
       "fetched": 40,
       "papers_with_tier_a": 7,
       "rechecked": 19,
-      "tier_a_findings": 13
+      "tier_a_findings": 10
     },
     "fusion_plasma": {
-      "audited": 10,
+      "audited": 9,
       "fetched": 50,
       "papers_with_tier_a": 3,
       "rechecked": 8,

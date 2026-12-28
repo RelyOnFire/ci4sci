@@ -6,6 +6,8 @@
 
 > **Second update, 27 December 2026.** The pilot page said that all 50 papers had cross-model verification. 18 had been checked only by the model that audited them, and 3 had no moderate or major flags. A model from a different family has now checked the 18. Four findings were dropped, one was lowered to Tier B and seven others are now recorded as partly confirmed. Lane counts are now 10 papers with 72 laws under Tier B and 16 papers with 121 laws awaiting a PDF check. Of 76 chains, 74 are blocked and 2 are conditional. The three field audits are unaffected.
 
+> **Update, 28 December 2026.** Three field findings about one paper relied on text that its authors had commented out of the LaTeX source, so it never appeared in the paper. They are withdrawn, which leaves 36 Tier A findings in 18 papers. One fusion paper no longer counts as audited, because the auditor had received a journal’s formatting guide instead of the paper. That leaves 48 audited papers. The materials pilot is unaffected.
+
 Scope is the public repository as it stood on 20 December 2026 (that commit is no longer available), its static output and the deployed site. The review covers the public records as presented. It does not independently adjudicate the underlying papers. No upstream working files were used.
 
 ## Findings before edits
