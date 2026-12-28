@@ -11,7 +11,7 @@ import {repository} from '../lib/site';
     <p>The <code>ci4sci</code> plugin runs inside your own Claude app. CI4Sci operates no server for it and receives no manuscripts or results. If you install it from Anthropic’s directory, Anthropic shows us totals such as installs, how often each skill runs and error rates.</p>
     <ul>
       <li>Claude reads the files you ask it to check. Anthropic processes that text under the terms of your Claude plan.</li>
-      <li>The citation check is offline by default. If you choose the live lookup, the plugin’s script sends the DOIs found in your files to <a href="https://www.crossref.org/operations-and-sustainability/privacy/">Crossref</a> and <a href="https://openalex.org/">OpenAlex</a>. No other text from your files is sent. Those services can see the IP address the request comes from and apply their own policies.</li>
+      <li>The citation check goes online only if you ask for it or agree. The DOIs found in your files are then sent to <a href="https://www.crossref.org/operations-and-sustainability/privacy/">Crossref</a> and <a href="https://openalex.org/">OpenAlex</a>. The check is designed to send them no other text from your files. Those services can see the IP address the request comes from and apply their own policies.</li>
       <li>Reports stay in your Claude session or on your computer. The plugin keeps nothing after it runs unless you ask it to save a file.</li>
     </ul>
   </section>

@@ -42,6 +42,22 @@ test('the plugin meets the checks of the Claude plugin directory', () => {
   }
 });
 
+test('the directory edition holds instructions only', () => {
+  // Claude's directory accepts scripts and other program files only from Verified organizations.
+  const files = readdirSync('directory',{recursive:true,withFileTypes:true}).filter(f=>!f.isDirectory()).map(f=>f.parentPath+'/'+f.name).sort();
+  assert.deepEqual(files,['.claude-plugin/icon.png','.claude-plugin/plugin.json','LICENSE','README.md',
+    ...['citation-firewall','physics-audit','typed-laws'].map(s=>'skills/ci4sci-'+s+'/SKILL.md')].map(f=>'directory/'+f).sort());
+  assert.equal(read('directory/.claude-plugin/plugin.json'),read('science/.claude-plugin/plugin.json'));
+  for (const f of files.filter(f=>!f.endsWith('.png'))) {
+    const s = read(f);
+    assert.ok(!s.startsWith('#!') && !s.includes('\0'),f);
+    // No reference to a file the edition lacks, no install or download commands, no indented code.
+    assert.doesNotMatch(s,/PLUGIN_ROOT|check_refs|render_report|\.py\b|git clone|\bpip\b|\bnpm\b|\buvx?\b|curl|wget/i,f);
+    if (!f.endsWith('.json')) assert.doesNotMatch(s,/^ {4,}\S/m,f);
+    if (!f.endsWith('.json')) assert.doesNotMatch(s.replace(/not\W+a security sandbox/g,''),/sandbox/i,f);
+  }
+});
+
 test('both exports match the reviewed frozen snapshot, including nested free text', () => {
   assert.ok(pluginData(raw)===read(pluginFile),'Plugin data is not derived from the public export. Run node scripts/plugin_data.mjs');
   // Change only after disclosure review. Never dump a mismatched corpus into a build log.
