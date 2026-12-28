@@ -40,7 +40,7 @@ A useful answer to the first request can be that no Tier A problem was found.
 - **Files.** The skills read the manuscript and bibliography files you name. The citation script writes a file only if you ask for one with `--json-out`. The optional `tools/render_report.py` turns a findings file into a local HTML page.
 - **Python.** The physics audit has Claude write and run short Python scripts on your computer, with your permissions. The `python3 -I` option separates them from your other Python settings. It is **not** a security sandbox, so review scripts before you approve them.
 - **Network.** The citation script is offline by default. With `--live-crossref` it sends the DOIs found in your files to `api.crossref.org` and `api.openalex.org`, two public scholarly registries that CI4Sci does not run. It sends no other text. A DOI for your own unpublished work would be included if it appears in the files.
-- **Your manuscript.** Claude reads the text you ask it to check, under the terms of your own Claude plan. CI4Sci runs no server for this plugin and receives nothing.
+- **Your manuscript.** Claude reads the text you ask it to check, under the terms of your own Claude plan. CI4Sci runs no server for this plugin and does not receive your text or results. For plugins installed from its directory, Anthropic shows publishers totals such as installs and how often each skill runs.
 - **Nothing else.** The plugin has no hooks, background processes, telemetry, accounts or keys.
 
 [Privacy policy](https://ci4sci.org/privacy)

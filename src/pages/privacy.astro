@@ -8,11 +8,11 @@ import {repository} from '../lib/site';
   next={['/method','Read the method']}>
   <section id="plugin">
     <h2>Claude plugin</h2>
-    <p>The <code>ci4sci</code> plugin runs inside your own Claude app. CI4Sci operates no server for it and receives no manuscripts, results, usage data or account details.</p>
+    <p>The <code>ci4sci</code> plugin runs inside your own Claude app. CI4Sci operates no server for it and receives no manuscripts or results. If you install it from Anthropic’s directory, Anthropic shows us totals such as installs, how often each skill runs and error rates.</p>
     <ul>
       <li>Claude reads the files you ask it to check. Anthropic processes that text under the terms of your Claude plan.</li>
-      <li>The citation check is offline by default. If you choose the live lookup, your computer sends the DOIs found in your files to <a href="https://www.crossref.org/operations-and-sustainability/privacy/">Crossref</a> and <a href="https://openalex.org/">OpenAlex</a>. No other text from your files is sent. Those services can see your IP address and apply their own policies.</li>
-      <li>Reports stay on your computer. The plugin keeps nothing after it runs unless you ask it to save a file.</li>
+      <li>The citation check is offline by default. If you choose the live lookup, the plugin’s script sends the DOIs found in your files to <a href="https://www.crossref.org/operations-and-sustainability/privacy/">Crossref</a> and <a href="https://openalex.org/">OpenAlex</a>. No other text from your files is sent. Those services can see the IP address the request comes from and apply their own policies.</li>
+      <li>Reports stay in your Claude session or on your computer. The plugin keeps nothing after it runs unless you ask it to save a file.</li>
     </ul>
   </section>
   <section id="server">
@@ -21,7 +21,7 @@ import {repository} from '../lib/site';
   </section>
   <section id="website">
     <h2>Website</h2>
-    <p>This site has no accounts, advertising or analytics scripts, and it sets no cookies of its own. It accepts no manuscript uploads. Cloudflare hosts the site and processes technical data such as IP addresses to deliver and protect it, under <a href="https://www.cloudflare.com/privacypolicy/">its privacy policy</a>.</p>
+    <p>This site has no accounts, advertising or analytics scripts, and it sets no cookies of its own. If you switch between light and dark mode, your browser remembers the choice on your device. It accepts no manuscript uploads. Cloudflare hosts the site and processes technical data such as IP addresses to deliver and protect it, under <a href="https://www.cloudflare.com/privacypolicy/">its privacy policy</a>.</p>
   </section>
   <section id="issues">
     <h2>GitHub and email</h2>
