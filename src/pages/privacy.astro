@@ -1,0 +1,34 @@
+---
+import Article from '../layouts/Article.astro';
+import {repository} from '../lib/site';
+---
+<Article title="Privacy policy" label="Last updated 28 December 2026"
+  description="What the CI4Sci website, Claude plugin and MCP server collect, what they send, and to whom. CI4Sci receives none of your manuscripts through these tools."
+  contents={[['plugin','Claude plugin'],['server','MCP server'],['website','Website'],['issues','GitHub and email'],['contact','Questions']]}
+  next={['/method','Read the method']}>
+  <section id="plugin">
+    <h2>Claude plugin</h2>
+    <p>The <code>ci4sci</code> plugin runs inside your own Claude app. CI4Sci operates no server for it and receives no manuscripts, results, usage data or account details.</p>
+    <ul>
+      <li>Claude reads the files you ask it to check. Anthropic processes that text under the terms of your Claude plan.</li>
+      <li>The citation check is offline by default. If you choose the live lookup, your computer sends the DOIs found in your files to <a href="https://www.crossref.org/operations-and-sustainability/privacy/">Crossref</a> and <a href="https://openalex.org/">OpenAlex</a>. No other text from your files is sent. Those services can see your IP address and apply their own policies.</li>
+      <li>Reports stay on your computer. The plugin keeps nothing after it runs unless you ask it to save a file.</li>
+    </ul>
+  </section>
+  <section id="server">
+    <h2>MCP server</h2>
+    <p>The <code>ci4sci-mcp</code> server also runs on your computer and reports nothing to CI4Sci. To answer a request it can contact arXiv, Crossref, OpenAlex and the publisher that hosts an open-access PDF. It sends them the paper’s identifier or address. Papers downloaded from arXiv and publishers are kept in a cache folder on your computer until you delete it. The text of a PDF you open from your own disk stays in memory and is not saved.</p>
+  </section>
+  <section id="website">
+    <h2>Website</h2>
+    <p>This site has no accounts, advertising or analytics scripts, and it sets no cookies of its own. It accepts no manuscript uploads. Cloudflare hosts the site and processes technical data such as IP addresses to deliver and protect it, under <a href="https://www.cloudflare.com/privacypolicy/">its privacy policy</a>.</p>
+  </section>
+  <section id="issues">
+    <h2>GitHub and email</h2>
+    <p>GitHub issues are public. Never put a manuscript, a name or an unpublished result in one. If you write to us privately, we use your message only to answer it and to do the work you asked for. We do not sell personal data or use it for advertising. You can ask us to delete your message.</p>
+  </section>
+  <section id="contact">
+    <h2>Questions</h2>
+    <p>Open a <a href={repository+'/issues'}>GitHub issue</a> without private details and ask for a private channel if you need one. Changes to this policy appear on this page with a new date. Its history is public in the repository.</p>
+  </section>
+</Article>

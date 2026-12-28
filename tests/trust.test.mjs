@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import config from '../astro.config.mjs';
 import { pilot } from '../src/lib/pilot.ts';
 import { anonymize, findingClasses, round, statement, unreviewed, vocabulary as v } from '../scripts/anonymize_explorer.mjs';
+import { pluginData, pluginFile } from '../scripts/plugin_data.mjs';
 import { repository, routes, correctionRequest } from '../src/lib/site.ts';
 
 const read = file => readFileSync(file, 'utf8');
@@ -25,8 +26,24 @@ test('the public marketplace resolves to the shipped plugin without a version ov
   if (entry.version !== undefined) assert.equal(entry.version,plugin.version);
 });
 
+test('the plugin meets the checks of the Claude plugin directory', () => {
+  const plugin = JSON.parse(read('science/.claude-plugin/plugin.json'));
+  for (const key of ['displayName','description','version','license']) assert.ok(plugin[key],key);
+  assert.ok(plugin.author.name);
+  const guide = read('science/README.md');
+  assert.ok(guide.replace(/```[^]*?```/g,'').split(/\s+/).length > 40);
+  for (const fact of ['api.crossref.org','api.openalex.org','not** a security sandbox','https://ci4sci.org/privacy']) assert.ok(guide.includes(fact),fact);
+  assert.ok(page('privacy').includes('Crossref') && page('index').includes('href="/privacy"'));
+  for (const f of readdirSync('science',{recursive:true,withFileTypes:true}).filter(f=>!f.isDirectory())) {
+    const file = f.parentPath+'/'+f.name;
+    assert.ok(f.isFile() && (f.name==='icon.png' || statSync(file).size < 256*1024),file);
+    // Isolated Python is not a sandbox. Only the disclaimers may use the word.
+    if (/\.(md|json|py)$/.test(f.name)) assert.doesNotMatch(read(file).replace(/not\W+a security sandbox/g,''),/sandbox/i,file);
+  }
+});
+
 test('both exports match the reviewed frozen snapshot, including nested free text', () => {
-  assert.ok(raw===read('science/explorer/firewall_public.json'),'Public scanner and Explorer datasets diverged');
+  assert.ok(pluginData(raw)===read(pluginFile),'Plugin data is not derived from the public export. Run node scripts/plugin_data.mjs');
   // Change only after disclosure review. Never dump a mismatched corpus into a build log.
   assert.equal(createHash('sha256').update(raw.replaceAll('\r\n','\n')).digest('hex'),
     '224255cd3e13ea24febb3a7dce955b198272d9e9b88f2422f37e105bf7cdc6d1');

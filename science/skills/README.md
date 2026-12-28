@@ -6,9 +6,9 @@ First-principles symbolic verification and an upstream citation firewall for phy
 
 ## Included Skills
 
-1. **`ci4sci-physics-audit`** — Sandboxed Python/SymPy (`python3 -I`) recomputation of key equations, dimensional/unit conversions, symmetry/reciprocity identities, and table-vs.-equation consistency, graded into **Tier-A (Hard Block)** vs. **Tier-B (Warning Only)** with `(Where / Why / How)` receipts. Note: `-I` excludes `~/.local` user site-packages, so point it at a dedicated venv if `numpy`/`scipy`/`sympy` are not installed system-wide.
+1. **`ci4sci-physics-audit`** — Python/SymPy recomputation (`python3 -I`, which is not a security sandbox) of key equations, dimensional/unit conversions, symmetry/reciprocity identities, and table-vs.-equation consistency, graded into **Tier-A (Hard Block)** vs. **Tier-B (Warning Only)** with `(Where / Why / How)` receipts. Note: `-I` excludes `~/.local` user site-packages, so point it at a dedicated venv if `numpy`/`scipy`/`sympy` are not installed system-wide.
 2. **`ci4sci-citation-firewall`** — Scans `.tex`, `.bib`, and `.md` files via `tools/check_refs.py` (schema `0.3.0`). Defaults to offline matching against the bundled `explorer/firewall_public.json` snapshot (check `firewall_stats.flaggable_records` for scope). Opt-in `--live-crossref` checks Crossref (`updated-by`, `relation`, reverse `filter=updates:`, and notice metadata) plus OpenAlex (`is_retracted`). Missing inputs and unreadable indexes exit non-zero; empty or identifier-free bibliographies report `scan_status: "unchecked"` rather than clean; notices preserve raw metadata alongside conservative `notice_kind` and `priority` triage.
-3. **`ci4sci-typed-laws`** — Extracts FormalGen v2 dependent-typed physical-law bricks (`material`, `structural_scale`, `defect_topology`, `loading_mode`, `temperature_k`) for regime-checked comparisons. Automated multi-paper graph composition (`10_compose_and_detect.py`) is included only in the full CI4Sci source checkout, not in the public plugin pack.
+3. **`ci4sci-typed-laws`** — Extracts FormalGen v2 dependent-typed physical-law bricks (`material`, `structural_scale`, `defect_topology`, `loading_mode`, `temperature_k`) for regime-checked comparisons. Automated comparison across papers is not included in this pack.
 
 ## Install (Claude Code Plugin or Local CLI)
 

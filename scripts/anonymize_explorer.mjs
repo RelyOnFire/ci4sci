@@ -1,12 +1,12 @@
 // Reduce anonymized records in the public export to shared vocabulary.
-// Run without arguments to rewrite both public copies, or with --check to verify them.
+// Run without arguments to rewrite the public copy, or with --check to verify them.
 // Everything kept for an anonymized paper must appear in a list below. Unknown terms are
 // replaced and an unclassified finding stops the run, so new source text cannot pass through.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
-export const files = ['public/firewall_public.json','science/explorer/firewall_public.json'];
+export const files = ['public/firewall_public.json']; // then run plugin_data.mjs for the plugin's copy
 
 // Terms shared by at least three pilot papers, plus those the chains and comparisons need.
 // Leave out a shared term that repeats wording from an anonymized title.

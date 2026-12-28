@@ -1,6 +1,6 @@
 ---
 name: ci4sci-citation-firewall
-description: Scan a manuscript's .tex or .bib bibliography for upstream references with published errata, retractions, expressions of concern, or CI4Sci Tier-A quarantined equations so flawed results do not propagate silently. Use before submission or when auditing a paper's dependency chain.
+description: Check the DOIs and arXiv IDs in a manuscript's .tex, .bib or .md files for retractions, corrections and expressions of concern. Offline it uses a small bundled list. With the user's agreement it looks the DOIs up in Crossref and OpenAlex. Use when someone asks whether the papers they cite have been retracted or corrected.
 ---
 
 # CI4Sci Upstream Citation Firewall
@@ -11,15 +11,15 @@ Screen references for retractions, expressions of concern, publisher updates, or
 
 1. **Run the offline scanner first** from the manuscript's directory (zero network requests; checks only the bundled `explorer/firewall_public.json` snapshot):
 
-    python3 "${CLAUDE_PLUGIN_ROOT:-.}/tools/check_refs.py" <manuscript.tex> <refs.bib>
+    python3 "${CLAUDE_PLUGIN_ROOT}/tools/check_refs.py" <manuscript.tex> <refs.bib>
 
-   Offline mode matches only non-anonymized, non-admitted entries in the bundled snapshot (see `firewall_stats.flaggable_records` in the JSON output; most benchmark entries are admitted or anonymized).
+   The bundled list is very small (see `firewall_stats.flaggable_records` in the output). An offline scan with no flags does not clear a bibliography. Say so, and offer the live check.
 
-2. **Optional live registry check (sends extracted DOIs, not manuscript text):**
+2. **Live registry check, only if the user asked for it or agrees** (sends every DOI found in the files to Crossref and OpenAlex, and no other text):
 
-    python3 "${CLAUDE_PLUGIN_ROOT:-.}/tools/check_refs.py" <manuscript.tex> <refs.bib> --live-crossref
+    python3 "${CLAUDE_PLUGIN_ROOT}/tools/check_refs.py" <manuscript.tex> <refs.bib> --live-crossref
 
-   This queries Crossref and OpenAlex APIs. Add `--strict` to exit non-zero when `scan_status` is `partial` or `unchecked`. If running from a manual git clone outside Claude Code, replace `${CLAUDE_PLUGIN_ROOT:-.}` with the path to `ci4sci/science`.
+   Add `--strict` to exit non-zero when `scan_status` is `partial` or `unchecked`. If the path above still shows `CLAUDE_PLUGIN_ROOT`, use the folder that holds this plugin's `tools` and `skills` folders instead (`ci4sci/science` in a git clone).
 
 3. **Check `scan_status`, `coverage`, and `warnings` BEFORE reading flags:**
    - Never treat `flagged_references: []` as clean when `scan_status` is `unchecked` or `partial`.

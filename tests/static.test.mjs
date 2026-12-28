@@ -14,10 +14,10 @@ const snippets = path => [...html(path).matchAll(/<pre\b[^>]*><code\b[^>]*>([\s\
   .map(([,s]) => s.replace(/<[^>]+>/g,'').replaceAll('&quot;','"').replaceAll('&#39;',"'")
     .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'));
 
-test('six public routes, an unlisted brand page, a noindex 404 and no server entrypoint', () => {
+test('six public routes, a privacy policy, an unlisted brand page, a noindex 404 and no server entrypoint', () => {
   assert.deepEqual(paths, ['/','/method','/action','/firewall','/explorer','/ledger']);
   assert.deepEqual(readdirSync('dist').filter(f => f.endsWith('.html')).sort(),
-    [...paths.map(name), 'brand.html', '404.html'].sort());
+    [...paths.map(name), 'privacy.html', 'brand.html', '404.html'].sort());
   assert.match(html('/404'), /name="robots" content="noindex"/);
   assert.equal(config.output, 'static');
   assert.equal(config.adapter, undefined);
@@ -60,14 +60,14 @@ test('each page has a title, canonical URL, current navigation and social card',
 });
 
 test('all local links, fragments, styles, scripts and font assets resolve', () => {
-  for (const path of [...paths,'/404','/brand']) {
+  for (const path of [...paths,'/privacy','/404','/brand']) {
     const page = html(path);
     const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size, ids.length, 'duplicate id on ' + path);
     for (const [,value] of page.matchAll(/\s(?:src|href)="([^"]+)"/g)) {
       const url = new URL(value, absolute(path));
       if (url.origin !== new URL(config.site).origin) continue;
-      const file = [...paths, '/404', '/brand'].includes(url.pathname)
+      const file = [...paths, '/privacy', '/404', '/brand'].includes(url.pathname)
         ? name(url.pathname) : url.pathname.slice(1);
       assert.ok(existsSync('dist/' + file), path + ' links to ' + value);
       if (url.hash) assert.ok(read(file).includes('id="' + url.hash.slice(1) + '"'), value);
@@ -87,7 +87,7 @@ test('all local links, fragments, styles, scripts and font assets resolve', () =
 
 test('sitemap, robots and RSS use the configured origin', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.deepEqual(locs, paths.map(absolute));
+  assert.deepEqual(locs, [...paths,'/privacy'].map(absolute));
   assert.ok(read('robots.txt').includes(absolute('/sitemap.xml')));
   const rss = read('rss.xml');
   assert.ok(rss.includes(absolute('/rss.xml')));
