@@ -20,8 +20,8 @@ const cli = 'claude mcp add --transport stdio ci4sci -- ' + start;
 </section>
 <section id="mcp">
   <h2>Run CI4Sci via MCP</h2>
-  <p>Claude Desktop, Claude Code and Cursor can call the deterministic checks through the Model Context Protocol (MCP). Server v0.2.3 supports local stdio and Streamable HTTP. These examples use stdio.</p>
-  <p><strong>Before starting</strong>, install <code>uv</code> (which provides <code>uvx</code>). The public skills pack is separate. This configuration installs <code>ci4sci-mcp</code> v0.2.3 from PyPI using Python MCP SDK 2.4.0.</p>
+  <p>Claude Desktop, Claude Code and Cursor can call the deterministic checks through the Model Context Protocol (MCP). Server v0.3.0 supports local stdio and Streamable HTTP. These examples use stdio.</p>
+  <p><strong>Before starting</strong>, install <code>uv</code> (which provides <code>uvx</code>). The public skills pack is separate. This configuration installs <code>ci4sci-mcp</code> v0.3.0 from PyPI using Python MCP SDK 2.4.0.</p>
   <h3>Start the server directly</h3>
   <p>For a standalone check, run the command below. It waits for a client on standard input. Stop it with Ctrl+C. The two clients below start their own process.</p>
   <CodeBlock source={start} language="bash" name="uvx · stdio" copyLabel="CI4Sci MCP startup command"/>
@@ -37,6 +37,7 @@ const cli = 'claude mcp add --transport stdio ci4sci -- ' + start;
   <ol>
     <li><code>fetch_arxiv_paper</code> retrieves an arXiv source. Use <code>fetch_oa_pdf_text</code> for page-numbered text from a Gold OA journal PDF, <code>read_local_pdf_text</code> for user-downloaded journal PDFs (kept in memory, not cached), and <code>search_paper_text</code> to search arXiv sources, OA PDFs, or local PDFs by pattern with page numbers and offsets.</li>
     <li><code>screen_paper_deterministic</code> with <code>domain=auto</code> selects checks by category. Read <code>anomalies</code> as flags to investigate. The separate <code>audit_surfaces</code> identify places to inspect, even when no anomaly was detected.</li>
+    <li><code>check_printed_numbers</code> recalculates table values from the other numbers in the same row, such as elastic moduli, sound speeds or solar-cell efficiency. Your assistant reads the table and passes the numbers. A mismatch is a lead to read in the paper, not proof of an error.</li>
     <li>Use <code>run_sympy_verification</code> for a SymPy, NumPy or SciPy check in local Python (<code>python -I</code>, running with your user permissions — not a security sandbox). <code>vet_publication_status</code> compares arXiv and OpenAlex dates, looks for Crossref notices and returns available Gold OA links. <a href="#notices">Interpret the notice before drawing conclusions</a>.</li>
   </ol>
   <p>A preprint that predates a journal version needs a direct PDF comparison. A newer preprint can also differ from print. If no journal DOI is available, keep the finding at preprint status.</p>

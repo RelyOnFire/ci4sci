@@ -65,7 +65,7 @@ test('MCP v0.2 instructions copy exact stdio, Desktop and CLI configuration',()=
   assert.equal(blocks[2],'claude mcp add --transport stdio ci4sci -- '+blocks[0]);
   for (const sh of [blocks[0],blocks[2]]) assert.equal(spawnSync('sh',['-n'],{input:sh}).status,0);
   for(const token of ['fetch_arxiv_paper','screen_paper_deterministic','run_sympy_verification',
-    'vet_publication_status','get_audit_protocol','fetch_oa_pdf_text','domain=auto','anomalies',
-    'audit_surfaces','audit_arxiv_paper','--http','v0.2','2.4.0']) assert.ok(mcp.includes(token));
+    'vet_publication_status','get_audit_protocol','fetch_oa_pdf_text','check_printed_numbers','domain=auto','anomalies',
+    'audit_surfaces','audit_arxiv_paper','--http','v0.3.0','2.4.0']) assert.ok(mcp.includes(token));
   assert.match(plain(method),/09:00 CET.*Persistent=true.*MinerU.*DINOv2.*OpenCV.*1,780/s);
 });
