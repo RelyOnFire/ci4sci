@@ -54,6 +54,8 @@ test('the directory edition holds instructions only', () => {
     // The directory's word check refused 0.2.1 for an interpreter command and the word "installed".
     // No reference to a file the edition lacks, no install or download commands, no indented code.
     assert.doesNotMatch(s,/PLUGIN_ROOT|check_refs|render_report|\.py\b|git clone|\bpip|\bnpm|\bnpx|\buvx?\b|curl|wget|install|download|python3|\bvenv|site-packages|~\/|\bsudo\b|\bbash\b|\bshell\b|\bhooks?\b|credential|\$[{A-Z]|(^|\s)--?[a-z]|\.mcp|claude\.md|agents?\.md|&#|window\./i,f);
+    // Once the plugin is live, a web address in a skill stops every update that changes its text.
+    if (f.endsWith('SKILL.md')) assert.doesNotMatch(s,/https?:|\bwww\.|\b[a-z0-9-]+\.(org|com|net|io)\b|\]\(/i,f);
     if (!f.endsWith('.json')) assert.doesNotMatch(s,/^ {4,}\S/m,f);
     if (!f.endsWith('.json')) assert.doesNotMatch(s.replace(/not\W+a security sandbox/g,''),/sandbox/i,f);
   }

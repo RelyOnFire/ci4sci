@@ -12,9 +12,10 @@ Find cited papers that have been retracted, corrected or questioned, and report 
 1. **List the references.** Read the bibliography the user names (`.bib`, `.bbl`, `.tex`, `.md` or pasted text). Record each DOI exactly. Count the references without a DOI and list them as **not checked**. Do not guess or fill in a DOI.
 2. **Ask before going online,** unless the user already asked for an online check. Say that the DOIs will be sent to Crossref and OpenAlex and nothing else. Leave out any DOI the user says is their own unpublished work.
 3. **Look up each DOI** with whatever web access the user has allowed in this session. Request one at a time and wait if a registry answers "too many requests".
-   - `https://api.crossref.org/works/DOI` and read `message.updated-by` and `message.relation`.
-   - `https://api.crossref.org/works?filter=updates:DOI` and read the title, DOI and abstract of each notice.
-   - `https://api.openalex.org/works/https://doi.org/DOI?select=doi,is_retracted` and read `is_retracted`.
+   - **Crossref, `works` record for the DOI:** read the `updated-by` and `relation` fields.
+   - **Crossref, `works` list with the filter `updates` set to the DOI:** this finds notices that point to the paper. Read the title, DOI and abstract of each one.
+   - **OpenAlex, `works` record for the DOI written with the prefix `doi:`:** read the `is_retracted` field.
+   - Use the public REST interfaces of these two registries, not their search pages.
    - Send only the DOI. Do not send titles, author names or manuscript text, and do not swap in a general web search.
 4. **If a lookup fails or web access is unavailable,** mark that reference **not checked**. Never report it as clean. If nothing could be looked up, give the user the links so they can open them.
 5. **Sort each notice by what it says:**

@@ -1,7 +1,7 @@
 {
   "name": "ci4sci",
   "displayName": "CI4Sci",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Check a physics or materials-science manuscript before you submit it. Recompute equations, units and tables in Python, and look up cited papers for retractions and corrections.",
   "author": {
     "name": "CI4Sci",
